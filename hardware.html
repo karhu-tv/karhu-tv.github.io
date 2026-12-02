@@ -257,7 +257,8 @@
 <section class="hw-section" id="units" aria-labelledby="units-title">
   <div class="sec-head">
     <h2 class="sec-title" id="units-title">The two units</h2>
-    <p>Read from each running machine on 29 Sep 2026, except where a row says otherwise. Cases,
+    <p>Read from each running machine on 29 Sep 2026, except where a row says otherwise, and read again
+      on 2 Dec 2026 without change: the memory&rsquo;s capacity, but not its modules. Cases,
       CPU coolers and power supplies are not listed, because we have not recorded them from the
       machines themselves.</p>
   </div>
@@ -358,7 +359,7 @@
     <li><strong>Reference.</strong> On 27 Sep 2026 both units took a reference from the sync generator
       listed under test kit. With the generator at 1080i50 their cards did not lock their 1080p50
       outputs; at 720p50 they locked. We switched the generator off the same day, and both units
-      read free-running on 29 Sep 2026. What locking showed, and what it did not cover, is in the
+      read free-running on 29 Sep 2026, and again on 2 Dec 2026. What locking showed, and what it did not cover, is in the
       archive: <a href="/archive/genlock-2026-09-27/">genlock, 27 September 2026</a>.</li>
   </ul>
 
@@ -384,10 +385,11 @@
   <div class="sec-head">
     <h2 class="sec-title" id="software-title">Software versions</h2>
     <p>The operating system, kernel, DeckLink driver and card firmware, FFmpeg and the Intel media
-      driver, per unit, as of 16 Nov 2026; the second unit&rsquo;s card firmware was read on
-      5&ndash;6 Sep 2026, the first unit&rsquo;s on its replacement card on 29 Oct 2026. Of the
-      versions in this table, the two units differ in the kernel build and in Ubuntu&rsquo;s point release:
-      the first unit&rsquo;s updates of 31 Oct 2026 took it to 24.04.5.</p>
+      driver, per unit, as of 16 Nov 2026, and the kernel as of 2 Dec 2026; the second unit&rsquo;s card
+      firmware was read on 5&ndash;6 Sep 2026, the first unit&rsquo;s on its replacement card on 29 Oct 2026.
+      Of the versions in this table, the two units differ in the kernel and in Ubuntu&rsquo;s point release:
+      the first unit&rsquo;s updates of 31 Oct 2026 took it to 24.04.5, and since 2 Dec 2026 it has been on
+      trial on Ubuntu&rsquo;s newer kernel line.</p>
   </div>
   <div class="tbl-scroll" role="region" aria-label="Software versions table" tabindex="0">
     <table class="versions">
@@ -402,11 +404,14 @@
         <tr><th scope="row">Linux kernel
             <span class="cell-note">Ubuntu&rsquo;s own kernel package, generic flavour, as published
               in Ubuntu&rsquo;s archive; not rebuilt or patched by us</span></th>
-          <td class="ver">6.8.0-134-generic</td><td class="ver">6.8.0-147-generic
+          <td class="ver">7.0.0-43-generic
+            <span class="cell-note">Ubuntu&rsquo;s 7.0 line for 24.04, its hardware-enablement kernel,
+              on trial since 2 Dec 2026: booted into once, as a test before we decide whether to keep it.
+              The unit&rsquo;s default is still 6.8.0-134-generic, which any reboot returns it to.</span></td>
+          <td class="ver">6.8.0-147-generic
             <span class="cell-note">The second unit moved to this kernel from 6.8.0-139 when it
-              restarted after a power cut on 27 Oct 2026, and it has been held on it since 31 Oct 2026, as
-              the first unit is held on its own.</span></td>
-          <td class="asof">16 Nov 2026</td></tr>
+              restarted after a power cut on 27 Oct 2026, and it has been held on it since 31 Oct 2026.</span></td>
+          <td class="asof">2 Dec 2026</td></tr>
         <tr><th scope="row">Blackmagic Desktop Video
             <span class="cell-note">The DeckLink driver and SDK library. Blackmagic&rsquo;s own
               package, not Ubuntu&rsquo;s.</span></th>
@@ -438,8 +443,8 @@
   <p class="after-table">As of 29 Sep 2026, both units had run the same Rytmi source since
     18 Sep 2026, each built on its own machine. That stopped on 3 Oct 2026, when the first unit
     took its first newer build; it has taken others since, while the second unit still ran its
-    18 Sep build when we last read which build it ran, on 5 Nov 2026, and that run was still going when we read
-    it again on 12 Nov 2026. Setting a machine up for Rytmi also changes some
+    18 Sep build when we last read which build it ran, on 2 Dec 2026, in one run since 5 Nov 2026.
+    Setting a machine up for Rytmi also changes some
     operating-system settings; those are part of how we install Rytmi, and are not listed
     here.</p>
 </section>
