@@ -417,7 +417,7 @@
           leap seconds — and measures the card's drift continuously rather than assuming it away.
           Rytmi's timing authority is Syke's, and Syke's is TAI. Every schedule item airs against
           an absolute instant, not an offset from whenever the process happened to start &mdash;
-          with seven known exceptions, each in the register below:
+          with eight known exceptions, each in the register below:
         </p>
         <ul class="exceptions">
           <li>
@@ -462,6 +462,14 @@
             whatever the time, and every item after it is late until the next fixed-time item. Since 6 Nov
             2026 the first unit&rsquo;s engine cuts back in where the schedule is; that unit&rsquo;s own
             schedules have not exercised it on air.
+          </li>
+          <li>
+            <strong>A stall just before a fixed-time item can make it, and the fixed-time item after it,
+            air late.</strong> Found on 28 Nov 2026 without a card: in two runs the item aired 220&nbsp;ms
+            late and the next fixed-time item 180&nbsp;ms late. The first unit&rsquo;s engine has the fault,
+            by our reading of its code; it has not been measured there. A change made on 29 Nov 2026 puts the
+            fixed-time items after it back on time; the first is still late by what the stall cost. It is on
+            neither unit, and the second unit&rsquo;s older build has not been read for it.
           </li>
         </ul>
         <p>
@@ -532,7 +540,8 @@
           Two limits, each in the register below: a 220&nbsp;ms stall on 14 Sep 2026 cost three outputs
           their card buffer, and stalls on 30 Oct 2026 on the second unit and on 2 Nov 2026 on the first did
           the same, dropping frames at the output until the buffer refilled or we restarted the engine (open;
-          a fix has run on the first unit since 22 Nov 2026, not yet seen catching a stall there);
+          a fix has run on the first unit since 22 Nov 2026, and had caught no stall there when last read,
+          on 8 Dec 2026);
           and a source faster than its channel&rsquo;s output rate airs slow on the second unit, while on the
           first unit, since 6 Nov 2026, it airs at its own speed with fewer of its frames.
         </p>
@@ -726,8 +735,8 @@
           </tr>
           <tr>
             <td>Longest continuous engine run</td>
-            <td class="v" id="run-v">433 h</td>
-            <td class="src" id="run-src">The second unit&rsquo;s current run, all four outputs, from 00:43:20&nbsp;UTC on 5 Nov 2026 &mdash; a floor, not a final figure: still running when read at 02:25&nbsp;UTC on 23 Nov 2026. Derived two ways that agree to within a minute: the service manager (systemd) records no restart since 2026-11-05T00:43:20Z, and the engine&rsquo;s own frame counter read 78,065,600 at 50&nbsp;fps (433.70&nbsp;h) on each of its four outputs; its as-run log has not been verified over that run. It passed the run before it on the same unit: 27 Sep&ndash;15 Oct 2026, 433.68&nbsp;h by the engine&rsquo;s frame counter, a final figure, ended at 15:43:56&nbsp;UTC on 15 Oct 2026 when the engine crashed (the crash row in the register below). The first unit&rsquo;s longest is 339&nbsp;h, 6&ndash;20 Aug 2026 &mdash; also a final figure, not a floor: the run ended at 2026-08-20T23:16:43Z when the engine was stopped deliberately at the close of the campaign. Derived three independent ways that agree to within twenty seconds &mdash; one part in 61,000: the service manager (systemd) reports no restart across 2026-08-06T19:53:26Z&ndash;2026-08-20T23:16:43Z (339.3881&nbsp;h), the engine&rsquo;s own frame counter reached 61,088,850 at 50&nbsp;fps (339.3825&nbsp;h, read 14&nbsp;s before the stop), and the 1&nbsp;Hz diagnostic line spans 339.3861&nbsp;h. Rounded down to whole hours</td>
+            <td class="v" id="run-v">791 h</td>
+            <td class="src" id="run-src">The second unit&rsquo;s current run, all four outputs, from 00:43:20&nbsp;UTC on 5 Nov 2026 &mdash; a floor, not a final figure: still running when read at 00:15&nbsp;UTC on 8 Dec 2026. Derived two ways that agree to within a minute: the service manager (systemd) records no restart since 2026-11-05T00:43:20Z, and the engine&rsquo;s own frame counter read 142,476,200 at 50&nbsp;fps (791.53&nbsp;h) on each of its four outputs; its as-run log has not been verified over that run. It passed the run before it on the same unit: 27 Sep&ndash;15 Oct 2026, 433.68&nbsp;h by the engine&rsquo;s frame counter, a final figure, ended at 15:43:56&nbsp;UTC on 15 Oct 2026 when the engine crashed (the crash row in the register below). The first unit&rsquo;s longest is 339&nbsp;h, 6&ndash;20 Aug 2026 &mdash; also a final figure, not a floor: the run ended at 2026-08-20T23:16:43Z when the engine was stopped deliberately at the close of the campaign. Derived three independent ways that agree to within twenty seconds &mdash; one part in 61,000: the service manager (systemd) reports no restart across 2026-08-06T19:53:26Z&ndash;2026-08-20T23:16:43Z (339.3881&nbsp;h), the engine&rsquo;s own frame counter reached 61,088,850 at 50&nbsp;fps (339.3825&nbsp;h, read 14&nbsp;s before the stop), and the 1&nbsp;Hz diagnostic line spans 339.3861&nbsp;h. Rounded down to whole hours</td>
           </tr>
         </tbody>
       </table>
@@ -809,10 +818,10 @@
           <p class="reg-why">We measured the engine-side component over 200 trials on 30 Jul 2026. It is a
             <em>lower bound</em>: it stops at the point the frame enters the handoff queue, and
             the card pipeline beyond that point adds at least 60&nbsp;ms this number does not
-            include &mdash; the card buffer measured 8 frames, 160&nbsp;ms, unchanged across 1,824 samples over 30&nbsp;h to 1 Aug 2026. Scheduled-event accuracy on the wire is likewise unmeasured; engine-side, the first frame of a scheduled item left our converter 22&ndash;36&nbsp;ms after its due instant at the junctions measured on 30 Jul 2026, on code since corrected (RET-146, near the top of this page). On 9 Oct 2026, after those fixes, the first unit&rsquo;s own log put all 20 items of a schedule&rsquo;s first pass on their instants, which is still engine-side. Quoting it as glass-to-glass would understate our own latency by an
+            include &mdash; the card buffer measured 8 frames, 160&nbsp;ms, unchanged across 1,824 samples over 30&nbsp;h to 1 Aug 2026. On 24 Nov 2026 we timed a cut from the engine&rsquo;s stamp to the wire once, on the first unit: its 1080i50 channel cabled back into one of its own inputs, and five takes, each asked of the engine&rsquo;s API by a script. Each cut&rsquo;s frame had arrived whole at that input 399.7 to 401.3&nbsp;ms after the instant the engine had stamped it with &mdash; the two frames the engine queues and the eight the card holds, at 40&nbsp;ms a frame &mdash; and from the request to the cut on the wire took 592 to 674&nbsp;ms, median 625. None of the 11,250 frames read was lost. So an item that is on its instant by the engine&rsquo;s log was on that channel&rsquo;s wire about 400&nbsp;ms later. That is the unit&rsquo;s own card reading itself, not an instrument of its own, and the unit&rsquo;s 1080p50 channel and the second unit have not been measured this way. Engine-side, the first frame of a scheduled item left our converter 22&ndash;36&nbsp;ms after its due instant at the junctions measured on 30 Jul 2026, on code since corrected (RET-146, near the top of this page). On 9 Oct 2026, after those fixes, the first unit&rsquo;s own log put all 20 items of a schedule&rsquo;s first pass on their instants, which is still engine-side. Quoting the engine-side figure as glass-to-glass would understate our own latency by an
             unknown margin.</p>
-          <p class="reg-earn"><span>Would earn it:</span> a capture rig on the SDI output measuring
-            the round trip end to end.</p>
+          <p class="reg-earn"><span>Would earn it:</span> the same reading on every channel of both
+            units, by an instrument outside the machine, and through a display for the last step.</p>
         </div>
 
         <div class="reg-item">
@@ -998,7 +1007,7 @@
           <h3>Every item airs on its instant</h3>
           <div class="reg-why">
             <p>The design is that every schedule item airs against an absolute TAI instant, not an
-              offset from whenever the engine started. We know of seven exceptions, in the order found:</p>
+              offset from whenever the engine started. We know of eight exceptions, in the order found:</p>
             <ul class="exceptions">
               <li>
                 <strong>A looping region airs its first item twice per loop</strong>, and displaces what
@@ -1076,6 +1085,20 @@
                 entry of 9 Nov 2026</a> has how it works, and the fault its test missed). That unit&rsquo;s own
                 schedules have not exercised it on air.
               </li>
+              <li>
+                <strong>A stall just before a fixed-time item makes it air late</strong> (RET-167, found without
+                a card on 28 Nov 2026). When the decoder stalls for a tenth of a second or more in the last few
+                tenths of a second before a fixed-time item, the engine catches the lost time up and then, at the fixed item&rsquo;s change,
+                takes the same time back; the item starts late, and nothing after it makes the time up. In two
+                runs on a development laptop, with a 300&nbsp;ms stall made on purpose 400&nbsp;ms before a
+                fixed-time item while emergency material was on air, that item aired 220&nbsp;ms late and the
+                next fixed-time item, three seconds on, 180&nbsp;ms late. The first unit&rsquo;s engine has the
+                same code, by our reading of it, and how often a stall falls there on air is not measured. A change
+                built on 29 Nov 2026 and tested without a card puts the fixed-time items after it back on time (in
+                those runs the next one, 180&nbsp;ms late before, aired on its frame); the first is still late by
+                what the stall cost. It is on neither unit. The second
+                unit&rsquo;s build is older and has not been read for this.
+              </li>
             </ul>
           </div>
           <p class="reg-earn"><span>Would earn it:</span> every one of these fixes on both units, each
@@ -1120,8 +1143,15 @@
             aired late from then on. Our fix moves the schedule back ahead of the card. On our bench, stalls
             made on purpose of 0.2 and 0.5&nbsp;s then left at most one frame late, the fix&rsquo;s own, and
             none after it, where the version before showed 25 to 50 frames a second late for good. The fix
-            has run on the first unit since 22 Nov 2026; in its first 24 hours there no stall came for it to
-            catch, so it is not yet seen working on a unit. The second unit does not have it yet.</p>
+            has run on the first unit since 22 Nov 2026. No stall had come for it to catch there when we last
+            read its log for one, on 8 Dec 2026, so it has not been seen working on a unit. Our bench has since
+            found two limits in the version that unit runs. It does not follow a stall longer than
+            30&nbsp;seconds: after a 35&nbsp;s stall on 24 Nov 2026, a build with the same limit aired every
+            frame late for good, as before the fix. And a stall of the whole engine of about half a second or
+            more that it does ride out leaves a hole in that day&rsquo;s as-run log, which our verifier then
+            fails (found on 25 Nov 2026 in the logs of the bench&rsquo;s own stalls; the
+            <a href="/as-run.html">as-run page</a> has the rule). Changes for both are built and tested on the
+            bench, and neither is on a unit. The second unit has none of this.</p>
           <p class="reg-earn"><span>Would earn it:</span> the cause found, and a stall repeated on purpose
             that the outputs ride out without dropping frames.</p>
         </div>
@@ -1189,19 +1219,20 @@
         <div class="reg-item">
           <h3>Uptime and reliability figures</h3>
           <p class="reg-why">Our internal threshold for saying &ldquo;reliable&rdquo; is 90 days
-            continuous. The longest run we can evidence as of <strong>23 November 2026</strong> is
-            <strong>433 hours</strong> &mdash; just over eighteen days, on the second unit, and it
-            was still running when read at 02:25&nbsp;UTC that day; the service manager and the
-            engine&rsquo;s frame counter agree on it, and its as-run log has not been verified over
-            it. It passed the second unit&rsquo;s earlier run of 433 hours, which ended in a crash
-            (the register&rsquo;s crash row). The longest the as-run chain itself evidences is 339
+            continuous. The longest run we can evidence is the second unit&rsquo;s run begun at
+            00:43&nbsp;UTC on 5 Nov 2026, and the evidence table&rsquo;s longest-run row has its length
+            as last read, with the time it was read; the service manager and the engine&rsquo;s frame
+            counter agree on it, and its as-run log has not been verified over it. On 23 Nov 2026 it
+            passed the second unit&rsquo;s earlier run of 433 hours, which ended in a crash (the
+            register&rsquo;s crash row). The longest the as-run chain itself evidences is 339
             hours, on the first unit in August. These figures are dated on purpose: runs get longer,
             and a number stated as current would be wrong the next time one does. This row said 39
             hours until 21 August, which was true when written on 1 August and had been beaten twice
             before anyone re-derived it, 339 hours until 29 October, after the 433 had stood for two
             weeks, and the 433-hour crash run until 23 November, when the second unit&rsquo;s present
-            run passed it. What does not move is the argument &mdash; 433 hours is not 90 days,
-            and until it is we do not use the word.</p>
+            run passed it; from then until we corrected it on 8 Dec 2026, it gave that run as 433 hours while the run
+            went on. What does not move is the argument &mdash; until a run reaches 90 days, we do not
+            use the word.</p>
           <p class="reg-earn"><span>Would earn it:</span> 90 days. There is no shortcut and we
             won't paraphrase our way to one.</p>
         </div>

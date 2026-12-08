@@ -357,6 +357,9 @@
       source is slow enough for its frames to fall more than a quarter of a second apart on the
       channel, which lets that airing&rsquo;s frame records follow one another by its own step and at most
       one frame more (of the slowest frame rate the engine outputs). A hole neither covers is still a fault.
+      On the first unit&rsquo;s engine since 22 Nov 2026, a stall of the whole engine of about half a
+      second or more that the engine rides out leaves such a hole, and the day fails; found on our bench
+      on 25 Nov 2026 and not seen on a unit.
       From the third version, a span of an event laid over the programme, such as the subtitle spans
       the first unit writes since 10 Nov 2026, must open and close inside the airing that carries it;
       spans are numbered one after another, and none may be left open when its airing ends.</li>
@@ -514,8 +517,10 @@
           Since 29 Oct 2026 the first unit&rsquo;s second channel is cabled back into one of its own
           inputs, and we have read its output there in tests: on 9 Nov 2026 a test picture came back
           identical apart from the two code values SDI reserves, and on 10 Nov 2026 the subtitles a
-          test pattern of our own carries came back, all nine, in order. That is the same card
-          reading itself, and nothing from it enters the log.</p>
+          test pattern of our own carries came back, all nine, in order. On 24 Nov 2026 we timed cuts
+          there: each of five arrived about 400&nbsp;ms after the instant the engine stamped it with,
+          the instant its record carries. That is the same card reading itself, and nothing from
+          it enters the log.</p>
       </li>
     </ol>
   </div>
