@@ -541,7 +541,7 @@
           their card buffer, and stalls on 30 Oct 2026 on the second unit and on 2 Nov 2026 on the first did
           the same, dropping frames at the output until the buffer refilled or we restarted the engine (open;
           a fix has run on the first unit since 22 Nov 2026, and had caught no stall there when last read,
-          on 8 Dec 2026);
+          on 11 Dec 2026);
           and a source faster than its channel&rsquo;s output rate airs slow on the second unit, while on the
           first unit, since 6 Nov 2026, it airs at its own speed with fewer of its frames.
         </p>
@@ -1144,14 +1144,16 @@
             made on purpose of 0.2 and 0.5&nbsp;s then left at most one frame late, the fix&rsquo;s own, and
             none after it, where the version before showed 25 to 50 frames a second late for good. The fix
             has run on the first unit since 22 Nov 2026. No stall had come for it to catch there when we last
-            read its log for one, on 8 Dec 2026, so it has not been seen working on a unit. Our bench has since
-            found two limits in the version that unit runs. It does not follow a stall longer than
+            read its log for one, on 11 Dec 2026, so it has not been seen working on a unit. Our bench has since
+            found two limits in the fix as the first unit first ran it. It did not follow a stall longer than
             30&nbsp;seconds: after a 35&nbsp;s stall on 24 Nov 2026, a build with the same limit aired every
             frame late for good, as before the fix. And a stall of the whole engine of about half a second or
             more that it does ride out leaves a hole in that day&rsquo;s as-run log, which our verifier then
             fails (found on 25 Nov 2026 in the logs of the bench&rsquo;s own stalls; the
-            <a href="/as-run.html">as-run page</a> has the rule). Changes for both are built and tested on the
-            bench, and neither is on a unit. The second unit has none of this.</p>
+            <a href="/as-run.html">as-run page</a> has the rule). The change for the first limit has run on the
+            first unit since 10 Dec 2026; it was tested on the bench, and has not been seen working on a unit.
+            The change for the second is built and tested on the bench, and is on no unit. The second unit has
+            none of this.</p>
           <p class="reg-earn"><span>Would earn it:</span> the cause found, and a stall repeated on purpose
             that the outputs ride out without dropping frames.</p>
         </div>
