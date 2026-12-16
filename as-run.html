@@ -241,13 +241,13 @@
     span for each airing whose file carries subtitles it passes through to the output &mdash; in its
     schedule, only a test pattern of our own. From 19 to 20 Nov 2026 it wrote a second kind there too,
     a record for each SCTE-104 cue it put on air, while a test schedule carrying cues aired for 26 hours;
-    the schedule that channel has aired since carries none, and the second unit writes none, as of
-    22 Nov 2026. Since
+    the schedule that channel has aired since carries none, as of 22 Nov 2026, and the second unit
+    writes none, as of 15 Dec 2026. Since
     5 Nov 2026 the first unit writes a fourth version, which is the third with one more reason an
     item is recorded as not aired: an item shorter than one frame of its channel, taken out when the
     schedule is loaded. What this page says of the second version holds for the third and the
-    fourth. The second unit, on the build it has run
-    since 18 Sep 2026, writes the first version. Where
+    fourth. The second unit wrote the first version until 15:34&nbsp;UTC on 15 Dec 2026, when it took a
+    newer engine, and has written the fourth since, on all four of its channels. Where
     something below belongs to one version only, it says so; the
     <a href="/hardware.html">hardware page</a> says which machine is which.
   </p>
@@ -260,11 +260,12 @@
   <ul class="facts">
     <li><strong>One record for each channel frame.</strong> The engine writes it as it hands the
       frame on towards the card. Where a source runs at its channel&rsquo;s frame rate, that is one
-      source frame. On the first unit since 5 Oct 2026, where a source&rsquo;s frame rate is a whole
-      multiple of its channel&rsquo;s, each channel frame stands for that many source frames, and gets one record: on the first
+      source frame. On the first unit since 5 Oct 2026, and on the second since 15 Dec 2026, where a
+      source&rsquo;s frame rate is a whole multiple of its channel&rsquo;s, each channel frame stands for that many source frames, and gets one record: on the first
       unit&rsquo;s 1080i50 channel, since 20:17&nbsp;UTC on 6 Oct 2026, a 50p source gives one record
-      for every two of its frames, one aired in each field. Since 6 Nov 2026 the first unit does the same
-      for a source faster than its channel at any rate. On a progressive channel the source frames
+      for every two of its frames, one aired in each field. Since 6 Nov 2026 the first unit does the
+      same for a source faster than its channel at any rate, and so does the engine the second took on
+      15 Dec 2026, though nothing in that unit&rsquo;s schedule is faster than its channels. On a progressive channel the source frames
       that fall between two channel frames are not aired, and no record names them. On an interlaced
       channel the two fields of a channel frame can show two source frames, so a source up to twice
       the channel&rsquo;s frame rate airs every frame, and the channel frame still gets one record.
@@ -280,8 +281,8 @@
       airing that a crash or a power cut stops gets no end record: checking passes it, and lists it
       as open, with no frame count and no loudness. An
       item that airs twice is two airings, numbered in turn, and a scheduled item that never aired
-      gets a record saying why &mdash; with two exceptions we found on 12 Oct 2026 and fixed on the first unit on 5 Nov 2026: until
-      then an airing whose only frame the engine dropped where one item hands over to the next left no record, and that
+      gets a record saying why &mdash; with two exceptions we found on 12 Oct 2026 and fixed on 5 Nov
+      2026, on the first unit, the only one then writing these records: until then an airing whose only frame the engine dropped where one item hands over to the next left no record, and that
       day&rsquo;s check failed; and items after one of unknown length, in a playlist loaded while the channel plays, left no
       record, and the check passed. Since 5 Nov 2026 the first is recorded as never aired and the second are measured and aired. These records carry the engine clock tick&rsquo;s time, as the frame
       records do.</li>
@@ -304,8 +305,8 @@
       stopped across midnight &mdash; begins a new chain. Checking reports that as a new segment,
       not as a fault, because stopping the engine is not tampering with its log. The exception,
       set out <a href="#proved">below</a>, is a restart that finds no complete record to carry on
-      from: since 3 Oct 2026 the first unit&rsquo;s engine searches back through the whole file for
-      one, where the second unit&rsquo;s reads only the end of the file.</li>
+      from: since 3 Oct 2026 the first unit&rsquo;s engine, and since 15 Dec 2026 the second&rsquo;s,
+      searches back through the whole file for one; before that each read only the end of the file.</li>
     <li><strong>The clock does not wait for the log.</strong> Records reach the writer through a
       queue, so writing to the drive never holds up the engine&rsquo;s clock. If the queue is
       full, the newest record is dropped rather than stall the clock, and the writer records in
@@ -351,15 +352,17 @@
       names (where it names one), each is later than the one before, and none follows the one before by more than a quarter of a
       second (250&nbsp;ms). One record excuses one jump in those times: a record saying the
       engine&rsquo;s clock stepped, and by how much, excuses a jump of that size at the next frame
-      record, once. The first unit&rsquo;s engine writes it since 11 Oct 2026, when it takes up a
-      step of its clock. Since 3 Nov 2026 two more records each excuse exactly what they say: that the
+      record, once. The first unit&rsquo;s engine writes it since 11 Oct 2026, and the second&rsquo;s
+      since 15 Dec 2026, when it takes up a step of its clock. Since 3 Nov 2026 two more records each excuse exactly what they say: that the
       engine held a frame on air while its source was late, which excuses that span; and that a
       source is slow enough for its frames to fall more than a quarter of a second apart on the
       channel, which lets that airing&rsquo;s frame records follow one another by its own step and at most
       one frame more (of the slowest frame rate the engine outputs). A hole neither covers is still a fault.
-      On the first unit&rsquo;s engine since 22 Nov 2026, a stall of the whole engine of about half a
-      second or more that the engine rides out leaves such a hole, and the day fails; found on our bench
-      on 25 Nov 2026 and not seen on a unit.
+      A stall of the whole engine of about half a second or more that the engine rides out left such a
+      hole on the first unit&rsquo;s engine from 22 Nov to 12 Dec 2026, and leaves one on the second
+      unit&rsquo;s since 15 Dec 2026, and the day fails. Since 12 Dec 2026 the first unit&rsquo;s engine
+      records such a stall as a held span, which excuses it. Found on our bench on 25 Nov 2026 and not
+      seen on a unit.
       From the third version, a span of an event laid over the programme, such as the subtitle spans
       the first unit writes since 10 Nov 2026, must open and close inside the airing that carries it;
       spans are numbered one after another, and none may be left open when its airing ends.</li>
@@ -415,7 +418,8 @@
           records to the airing (<a href="#proved">above</a>), so a writer whose frame records
           disagree with their airing &mdash; another source file, a time out of order, a hole
           &mdash; is caught; a writer that wrote a consistent false account is not. One limit, found on
-          13 Oct 2026 and lifted on the first unit on 5 Nov 2026: until then an airing that ran across midnight was held to its
+          13 Oct 2026 and lifted on 5 Nov 2026, before the second unit wrote any airing record: until then an
+          airing that ran across midnight was held to its
           frame records only up to midnight, so what it wrote after midnight was not checked; since 5 Nov 2026 it is held
           across midnight as one airing, and counted once.</p>
         <p>A frame is recorded as the engine hands it on towards the card, and the engine can then
@@ -532,8 +536,9 @@
     <p><code>opx-verify</code> does the checking described above, and we use it on our own
       archive. It is not released: <a href="/tools.html#opx-verify">the tools page</a> lists it as
       in progress, and it is not offered for download. This is the version built on 16 Nov 2026 and
-      installed on the first unit that day, to check its log every night. It reads all four versions of
-      the log.</p>
+      installed on the first unit that day, and on the second on 14 Dec 2026, to check each unit&rsquo;s
+      log every night. It reads all four versions of the log. The one it replaced on the second unit,
+      from September 2026, read the first version only, and could not read a compressed file.</p>
   </div>
   <ul class="facts">
     <li><strong>What it reads.</strong> The files it is given, in the order given, as one chain;
@@ -593,6 +598,11 @@
     12 Nov 2026 newer versions did. The version of 9 Nov failed a day file of the second channel that held
     two engine starts, a fault in the verifier and not in the log; none of the first unit&rsquo;s days read
     differently under the two. What this page says the verifier does holds for each.</p>
+  <p class="after-list" data-record><strong>An eighth correction.</strong> From 15 to 16 Dec 2026 this page
+    said the second unit writes the first version of the log. From 15:34&nbsp;UTC on 15 Dec it wrote the
+    fourth, signed, on all four channels. And from 12 to 16 Dec 2026 the page said a stall of the whole
+    engine leaves a hole in the first unit&rsquo;s log that fails the day; the engine that unit took at
+    20:07&nbsp;UTC on 12 Dec records the stall instead. The page now says both.</p>
 </section>
 
 </main>

@@ -234,10 +234,10 @@
   <p class="page-eyebrow">Hardware</p>
   <h1 class="page-title">Hardware we build<br>and test on.</h1>
   <p class="page-body">
-    Rytmi is tested on two machines built from off-the-shelf PC parts, and each builds the engine
-    it plays. Each has a desktop Intel processor, a retail motherboard, standard non-ECC memory, NVMe and SATA solid-state
-    drives, and a Blackmagic DeckLink card; figures we mark as measured without a card come from our
-    development laptops, which are not listed here. The two machines run Ubuntu 24.04 LTS, with Ubuntu&rsquo;s own
+    Rytmi is tested on two machines built from off-the-shelf PC parts. Each has a desktop Intel
+    processor, a retail motherboard, standard non-ECC memory, NVMe and SATA solid-state
+    drives, and a Blackmagic DeckLink card; the engines they play are built on one of our development
+    laptops, as are the figures we mark as measured without a card, and the laptops are not listed here. The two machines run Ubuntu 24.04 LTS, with Ubuntu&rsquo;s own
     kernel and FFmpeg packages. <strong>There is no appliance, and no hardware of our own design.</strong>
   </p>
   <p class="page-body">
@@ -437,13 +437,15 @@
   </div>
   <p class="after-table">Everything in this table except Blackmagic&rsquo;s driver and the
     card&rsquo;s firmware is Ubuntu&rsquo;s own package, as Ubuntu publishes it. The FFmpeg
-    versions are the ones the engine uses, read on both units from the libraries the running engine
-    has loaded. Other Ubuntu packages, which this table does not list, are not all at the same
+    versions are the ones the engine uses, read on both units on 16 Nov 2026 from the libraries the
+    running engine had loaded; both have taken newer engines since. Other Ubuntu packages, which this table does not list, are not all at the same
     revision on the two units.</p>
   <p class="after-table">As of 29 Sep 2026, both units had run the same Rytmi source since
-    18 Sep 2026, each built on its own machine. That stopped on 3 Oct 2026, when the first unit
-    took its first newer build; it has taken others since, while the second unit still ran its
-    18 Sep build when we last read which build it ran, on 2 Dec 2026, in one run since 5 Nov 2026.
+    18 Sep 2026, each built on its own machine. That stopped on 3 Oct 2026, when the first unit took its
+    first newer build; it has taken others since, built on a development laptop from 11 Oct 2026. The
+    second unit ran its 18 Sep build until 15:34&nbsp;UTC on 15 Dec 2026, the last of it one run from 5
+    Nov 2026. It then took the engine the first unit had run from 10 to 12 Dec 2026, the same file. The
+    first unit has taken two newer ones since, the second of them on 14 Dec 2026.
     Setting a machine up for Rytmi also changes some
     operating-system settings; those are part of how we install Rytmi, and are not listed
     here.</p>

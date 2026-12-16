@@ -421,55 +421,61 @@
         </p>
         <ul class="exceptions">
           <li>
-            <strong>A looping region airs its first item twice per loop.</strong> Fixed on the first
-            unit since 3 Oct 2026, where its test passed, read 6 Nov 2026; the second unit has no fix.
+            <strong>A looping region aired its first item twice per loop.</strong> Fixed on the first
+            unit since 3 Oct 2026, where its test passed, read 6 Nov 2026; the second unit has run the
+            fix since 15 Dec 2026, and the same test there has not been read.
           </li>
           <li>
             <strong>A schedule whose first item lay more than a minute ahead of the engine&rsquo;s start
             aired that item at once, early.</strong> Since 5 Oct 2026 the first unit holds such an item,
             and since 5 Nov 2026 it no longer airs it up to a second late; neither unit&rsquo;s schedules
-            start that far ahead, so neither fix has been seen on air. The second unit has neither.
+            start that far ahead, so neither fix has been seen on air. The second unit has run both
+            since 15 Dec 2026.
           </li>
           <li>
             <strong>On the first unit every item aired 41&ndash;58&nbsp;ms after its instant.</strong>
             Fixed there on 9 Oct 2026, with two further faults the fix brought out, and its test passed:
-            in the run of 5&ndash;6 Nov 2026 every one of the 372 starts read was on its instant. The second
-            unit has none of these fixes and was not measured.
+            in the run of 5&ndash;6 Nov 2026 every one of the 372 starts read was on its instant. The
+            second unit has run all of these fixes since 15 Dec 2026; its starts have not been measured,
+            before that day or after it.
           </li>
           <li>
-            <strong>A fixed-time item that follows a source faster than its channel airs late</strong>
-            &mdash; 2.5 and 3.9&nbsp;s in two tests without a card. On the first unit since 6 Nov 2026 a faster
-            source keeps its scheduled length, and the same two tests then aired the fixed-time item on time;
-            that has not been measured on air. The second unit has no fix.
+            <strong>A fixed-time item that followed a source faster than its channel aired late</strong>
+            &mdash; 2.5 and 3.9&nbsp;s in two tests without a card. On the first unit since 6 Nov 2026,
+            and on the second since 15 Dec 2026, a faster source keeps its scheduled length, and the
+            same two tests then aired the fixed-time item on time; that has not been measured on air.
           </li>
           <li>
             <strong>On the first unit, from 3 Oct to 6 Nov 2026, an item due less than a frame after the one
             before it ends could start at once, up to a frame early</strong>, and over several items that end a
             little short this could put a frame or two of emergency material between programmes. Since 6 Nov
-            2026 such an item airs on its own frame there, the frame before it held once. The second
-            unit&rsquo;s build never had that rule.
+            2026 such an item airs on its own frame there, the frame before it held once. No build the
+            second unit has run had that rule.
           </li>
           <li>
-            <strong>A step in the system clock after the engine starts moves what airs.</strong> The first
-            unit&rsquo;s build, since 11 Oct 2026, carries the step to the next fixed-time item; the second
-            unit&rsquo;s airs fixed items late for minutes after a forward step and freezes after a
-            backward one. Since 5 Nov 2026 the first unit&rsquo;s build no longer freezes after a backward
-            step longer than it has been running, nor airs an item again after one; tested without a card,
-            as no step has happened on air.
+            <strong>A step in the system clock after the engine starts moves what airs.</strong> Fixed
+            items aired late for minutes after a forward step, and the output froze after a backward
+            one. The first unit&rsquo;s build since 11 Oct 2026, and the second&rsquo;s since 15 Dec
+            2026, carries the step to the next fixed-time item. The first unit&rsquo;s since 5 Nov 2026,
+            and the one the second now runs, no longer freezes after a backward step longer than it has
+            been running, nor airs an item again after one; tested without a card, as no step has been
+            seen on air.
           </li>
           <li>
-            <strong>After a restart the second unit plays its schedule again from the first item</strong>,
-            whatever the time, and every item after it is late until the next fixed-time item. Since 6 Nov
-            2026 the first unit&rsquo;s engine cuts back in where the schedule is; that unit&rsquo;s own
-            schedules have not exercised it on air.
+            <strong>After a restart the engine played its schedule again from the first item</strong>,
+            whatever the time, and every item after it was late until the next fixed-time item. Since 6
+            Nov 2026 the first unit&rsquo;s engine, and since 15 Dec 2026 the second&rsquo;s, cuts back
+            in where the schedule is; neither unit&rsquo;s own schedules have exercised it on air.
           </li>
           <li>
             <strong>A stall just before a fixed-time item can make it, and the fixed-time item after it,
             air late.</strong> Found on 28 Nov 2026 without a card: in two runs the item aired 220&nbsp;ms
-            late and the next fixed-time item 180&nbsp;ms late. The first unit&rsquo;s engine has the fault,
-            by our reading of its code; it has not been measured there. A change made on 29 Nov 2026 puts the
-            fixed-time items after it back on time; the first is still late by what the stall cost. It is on
-            neither unit, and the second unit&rsquo;s older build has not been read for it.
+            late and the next fixed-time item 180&nbsp;ms late. The first unit&rsquo;s engine had the fault,
+            by our reading of its code; it was not measured there. A change made on 29 Nov 2026 puts the
+            fixed-time items after it back on time; the first is still late by what the stall cost. It
+            has run on the first unit since 14 Dec 2026, and has not been measured there on air. The
+            engine the second unit has run since 15 Dec 2026 has the fault, by the same reading, and not
+            the change; that unit&rsquo;s schedule holds no fixed-time item.
           </li>
         </ul>
         <p>
@@ -500,8 +506,8 @@
           blocks are sealed and fsynced, and rotated day files are verifiable across boundaries.
           It is written as the engine plays, not assembled afterwards, so changing an earlier
           record breaks the chain for anyone who already holds a hash from later in it. Since
-          3 Oct 2026 the first unit&rsquo;s log also records each airing of a schedule item, and signs
-          each seal with a key made on that machine. As of 6 Oct 2026 nobody outside Karhu TV can
+          3 Oct 2026 the first unit&rsquo;s log, and since 15 Dec 2026 the second&rsquo;s, also records
+          each airing of a schedule item, and signs each seal with a key made on that machine. As of 6 Oct 2026 nobody outside Karhu TV can
           check those signatures, the log carries no anchor outside itself, and our backups of it
           are mirrors that a later copy overwrites: the hashes are plain SHA-256, so someone holding
           the day files could rewrite a record and recompute every hash after it, in that file and
@@ -530,20 +536,21 @@
         </p>
         <p class="note">
           Four independent SDI outputs per card, first driven from one process on 5 Sep 2026 on the
-          second unit, which has since run all four unattended: 221 hours unbroken, 18&ndash;27 Sep 2026,
-          and 433 hours, 27 Sep&ndash;15 Oct 2026, until the crash in the register below &mdash; every
-          output playing the same mixed-source schedule at one output rate, the engine counting no late
-          frame, though its alarm for a decoder falling behind stood on two of the four outputs for most
-          of those 433 hours.
+          second unit, which has since run all four unattended: 221 hours unbroken, 18&ndash;27 Sep
+          2026; 433 hours, 27 Sep&ndash;15 Oct 2026, until the crash in the register below; and 974
+          hours, 5 Nov&ndash;15 Dec 2026, until we stopped it to put a newer engine on &mdash; in each,
+          every output playing the same mixed-source schedule at one output rate and the engine counting
+          no late frame, though its alarm for a decoder falling behind stood on two of the four outputs
+          for most of the 433 hours, and which alarms stood over the 974 has not been read.
         </p>
         <p class="note">
           Two limits, each in the register below: a 220&nbsp;ms stall on 14 Sep 2026 cost three outputs
           their card buffer, and stalls on 30 Oct 2026 on the second unit and on 2 Nov 2026 on the first did
           the same, dropping frames at the output until the buffer refilled or we restarted the engine (open;
-          a fix has run on the first unit since 22 Nov 2026, and had caught no stall there when last read,
-          on 11 Dec 2026);
-          and a source faster than its channel&rsquo;s output rate airs slow on the second unit, while on the
-          first unit, since 6 Nov 2026, it airs at its own speed with fewer of its frames.
+          a fix has run on the first unit since 22 Nov 2026, and had caught no stall there when last
+          read, on 11 Dec 2026; it has run on the second since 15 Dec 2026); and a source faster than
+          its channel&rsquo;s output rate airs at its own speed with fewer of its frames, on the first
+          unit since 6 Nov 2026 and on the second since 15 Dec 2026, where before it aired slow.
         </p>
         <p class="note">
           Runs on Ubuntu. Binary-only, under NDA &mdash; the timing core is the company, so it isn&rsquo;t
@@ -735,8 +742,8 @@
           </tr>
           <tr>
             <td>Longest continuous engine run</td>
-            <td class="v" id="run-v">791 h</td>
-            <td class="src" id="run-src">The second unit&rsquo;s current run, all four outputs, from 00:43:20&nbsp;UTC on 5 Nov 2026 &mdash; a floor, not a final figure: still running when read at 00:15&nbsp;UTC on 8 Dec 2026. Derived two ways that agree to within a minute: the service manager (systemd) records no restart since 2026-11-05T00:43:20Z, and the engine&rsquo;s own frame counter read 142,476,200 at 50&nbsp;fps (791.53&nbsp;h) on each of its four outputs; its as-run log has not been verified over that run. It passed the run before it on the same unit: 27 Sep&ndash;15 Oct 2026, 433.68&nbsp;h by the engine&rsquo;s frame counter, a final figure, ended at 15:43:56&nbsp;UTC on 15 Oct 2026 when the engine crashed (the crash row in the register below). The first unit&rsquo;s longest is 339&nbsp;h, 6&ndash;20 Aug 2026 &mdash; also a final figure, not a floor: the run ended at 2026-08-20T23:16:43Z when the engine was stopped deliberately at the close of the campaign. Derived three independent ways that agree to within twenty seconds &mdash; one part in 61,000: the service manager (systemd) reports no restart across 2026-08-06T19:53:26Z&ndash;2026-08-20T23:16:43Z (339.3881&nbsp;h), the engine&rsquo;s own frame counter reached 61,088,850 at 50&nbsp;fps (339.3825&nbsp;h, read 14&nbsp;s before the stop), and the 1&nbsp;Hz diagnostic line spans 339.3861&nbsp;h. Rounded down to whole hours</td>
+            <td class="v" id="run-v">974 h</td>
+            <td class="src" id="run-src">The second unit&rsquo;s run from 00:43:20&nbsp;UTC on 5 Nov 2026, all four outputs &mdash; a final figure, not a floor: it ended at 15:34:49&nbsp;UTC on 15 Dec 2026, when we stopped the engine deliberately to put a newer one on. Derived two ways: the service manager (systemd) has the engine running from that start to that stop with no restart between them, 974.86&nbsp;h; and the engine&rsquo;s own frame counter, last read at 15:27:11&nbsp;UTC, under eight minutes before the stop, had reached 175,451,500 at 50&nbsp;fps (974.73&nbsp;h) on the lowest of its four outputs. Its as-run log has not been verified over that run. The unit&rsquo;s longest before it: 27 Sep&ndash;15 Oct 2026, 433.68&nbsp;h by the engine&rsquo;s frame counter, a final figure, ended at 15:43:56&nbsp;UTC on 15 Oct 2026 when the engine crashed (the crash row in the register below). The first unit&rsquo;s longest is 339&nbsp;h, 6&ndash;20 Aug 2026 &mdash; also a final figure, not a floor: the run ended at 2026-08-20T23:16:43Z when the engine was stopped deliberately at the close of the campaign. Derived three independent ways that agree to within twenty seconds &mdash; one part in 61,000: the service manager (systemd) reports no restart across 2026-08-06T19:53:26Z&ndash;2026-08-20T23:16:43Z (339.3881&nbsp;h), the engine&rsquo;s own frame counter reached 61,088,850 at 50&nbsp;fps (339.3825&nbsp;h, read 14&nbsp;s before the stop), and the 1&nbsp;Hz diagnostic line spans 339.3861&nbsp;h. Rounded down to whole hours</td>
           </tr>
         </tbody>
       </table>
@@ -888,8 +895,9 @@
             cabled back into its input, in the first unit&rsquo;s two formats: at 1080p50 the sound was
             80&nbsp;ms early at one start in four and 2.4&ndash;2.7&nbsp;ms late at the other three; at 1080i50 it
             was 77.0&ndash;77.6 or 160&nbsp;ms early at every start. EBU R37 lets sound lead its picture by at most
-            40&nbsp;ms. The first unit has carried a fix since 18 Nov 2026; its own outputs have not been
-            measured on the wire. The second unit has none of these fixes. Every other figure here is the
+            40&nbsp;ms. The first unit has carried a fix since 18 Nov 2026; its own outputs have not
+            been measured on the wire. The second unit has run all four fixes since 15 Dec 2026, and its
+            outputs have not been measured on the wire either. Every other figure here is the
             engine&rsquo;s or the card&rsquo;s own.</p>
           <p class="reg-earn"><span>Would earn it:</span> the output&rsquo;s sound measured against its
             picture on the SDI output, at a clip&rsquo;s start, across a discard and at a start part-way
@@ -915,18 +923,21 @@
             On 12 Oct 2026 we found one way past that guard, reproduced without a card: a stream whose coding
             parameters change part-way makes FFmpeg tear the decoder down inside a call the guard did not
             cover. The first unit&rsquo;s engine covers it since 5 Nov 2026.
-            The second unit has no such fix, and on 15 Oct 2026 at 15:43&nbsp;UTC, after 18 days on air, its
-            engine crashed at the same place in Intel&rsquo;s driver, on a progressive channel this time, a sixth of a
+            The second unit had no such fix until 15 Dec 2026, and on 15 Oct 2026 at 15:43&nbsp;UTC,
+            after 18 days on air, its engine crashed at the same place in Intel&rsquo;s driver, on a progressive channel this time, a sixth of a
             second before a programme change. With no core dump kept, that it was the same overlap is inferred from the
             thread it crashed in. All four of its channels were off air for at least 16&nbsp;seconds until the service
-            manager restarted it, and it paged us only that its alarms had cleared; since 18:27&nbsp;UTC that day a crash
-            on the second unit pages us too.
+            manager restarted it, and it paged us only that its alarms had cleared; since 18:27&nbsp;UTC
+            that day a crash on the second unit pages us too. Since 15:34&nbsp;UTC on 15 Dec 2026 its
+            engine keeps the two apart as the first unit&rsquo;s does, the way past the guard covered
+            too; as of 16 Dec 2026 that is too short a time to say it holds there.
             Separately, the first unit&rsquo;s engine crashed four times at a planned stop, after its output had
             ended, inside the SDI card&rsquo;s library (1 Aug&ndash;3 Nov 2026); its as-run log came through each.
             Since 6 Nov 2026 that engine waits for its card threads before it exits, and each of its twelve
-            planned stops from then to 20 Nov 2026 was clean. The second unit has no such change.</p>
-          <p class="reg-earn"><span>Would earn it:</span> the same fixes on the second unit, and the 90 days of
-            uptime the row below asks for.</p>
+            planned stops from then to 20 Nov 2026 was clean. The second unit has run the same change
+            since 15 Dec 2026.</p>
+          <p class="reg-earn"><span>Would earn it:</span> the same fixes shown to hold on the second
+          unit, and the 90 days of uptime the row below asks for.</p>
         </div>
 
         <div class="reg-item">
@@ -939,7 +950,8 @@
             agreed within the tolerances of EBU Tech 3341. It is measured inside the engine, not at
             the connector; since 6 Nov 2026 the first unit&rsquo;s engineering page lists each airing&rsquo;s
             loudness and true peak once the airing has ended, but nothing shows it while the item airs, and
-            the operator&rsquo;s page does not show it; and the second unit has none of it.
+            the operator&rsquo;s page does not show it. The second unit has run the same since 15 Dec
+            2026.
             Until then this row said we had &ldquo;a full BS.1770 loudness meter in the
             codebase&rdquo;. It was not full: its &ldquo;true peak&rdquo; was a sample peak, and it
             gave the 5.1 surround channels the wrong weight. Both were fixed on 3 Oct 2026, and no
@@ -976,28 +988,30 @@
             <p class="reg-why">The as-run is a tamper-evident hash chain and we stand behind it:
               120,483,920 records checked as of 21 August 2026, no false positives, six forgery vectors closed, known breaks from before the 339-hour run of August 2026 &mdash; one between two day files (20&rarr;21 June 2026), and others inside day files, among them 20 and 21 June and 17 July 2026. It
               records <strong>one entry per channel frame</strong> &mdash; one per source frame where a source
-              runs at its channel&rsquo;s rate, and fewer entries than the source has frames where the first unit
-              airs a faster source (the as-run page has the detail) &mdash; and that entry is not exact about
+              runs at its channel&rsquo;s rate, and fewer entries than the source has frames where the
+              source is faster than its channel (the as-run page has the detail) &mdash; and that entry is not exact about
               what played or when: a fault in our log, found in July 2026 and open as of 6 Oct 2026.
               Each entry is written as the engine hands its frame on towards the card, and stamped
               with the time of the engine clock tick the frame was made for rather than when the
               frame leaves the SDI output
-              (<a href="/as-run.html">the as-run page</a> has the detail). In the log as it was
-              written until 3 Oct 2026, and as the second unit still writes it, there is no
-              <em>item</em> boundary &mdash; so two consecutive plays of the same file read as one
+              (<a href="/as-run.html">the as-run page</a> has the detail). In the log as the first unit
+              wrote it until 3 Oct 2026, and the second until 15 Dec 2026, there is no <em>item</em>
+              boundary &mdash; so two consecutive plays of the same file read as one
               continuous run of double the length &mdash; and a frame the engine then discards to absorb
               the card&rsquo;s drift keeps any entry it had, so the log can say a frame played that
-              never reached the card. That is not hypothetical: RET-122 airs the head of a looping
+              never reached the card. That is not hypothetical: RET-122 aired the head of a looping
               region twice per loop, as it did on the first unit through the 339-hour run of August
-              2026, and that log cannot show it. Since 3 Oct 2026 the first unit&rsquo;s log records each
-              airing of a schedule item, so a second play is a second airing, and withdraws the entry
+              2026, and that log cannot show it. Since 3 Oct 2026 the first unit&rsquo;s log, and since
+              15 Dec 2026 the second&rsquo;s, records each airing of a schedule item, so a second play
+              is a second airing, and withdraws the entry
               of a discarded frame whose picture does not air; that every discard is accounted for is
               not established. <strong>The chain proves its records are the ones written, in the order
               written; it does not prove they were true, or that nobody rewrote them all</strong>
               &mdash; and we would rather tell you which is which than let the first imply the
               rest.</p>
-          <p class="reg-earn"><span>Would earn it:</span> an item-boundary record &mdash; on the
-            first unit since 3 Oct 2026, through the versioned format change this row asked for.
+          <p class="reg-earn"><span>Would earn it:</span> an item-boundary record &mdash; on the first
+          unit since 3 Oct 2026 and on the second since 15 Dec 2026, through the versioned format change
+          this row asked for.
             Still to earn: frame entries written from what the card reports it played rather than
             from the hand-off, and a run of 50p material only, under a test written down beforehand,
             in which every discard is withdrawn.</p>
@@ -1010,10 +1024,11 @@
               offset from whenever the engine started. We know of eight exceptions, in the order found:</p>
             <ul class="exceptions">
               <li>
-                <strong>A looping region airs its first item twice per loop</strong>, and displaces what
-                follows (RET-122; the row above has what the log could show of it). The first unit has carried a fix since 3 Oct 2026,
+                <strong>A looping region aired its first item twice per loop</strong>, and displaced
+                what followed (RET-122; the row above has what the log could show of it). The first unit has carried a fix since 3 Oct 2026,
                 and its test passed there, read 6 Nov 2026: the loop goes round with no second play of its head,
-                by the engine&rsquo;s own count. The second unit has none.
+                by the engine&rsquo;s own count. The second unit has run the fix since 15 Dec 2026; the
+                same count there has not been read for it.
               </li>
               <li>
                 <strong>A schedule whose first item lay more than a minute ahead of the engine&rsquo;s start
@@ -1023,8 +1038,8 @@
                 a second the engine&rsquo;s start left before its next whole second: 110 to 757&nbsp;ms in eight tests
                 without a card on 11 Oct 2026, up to a second in all. The fix for that, made on 11 Oct 2026, has
                 been on the first unit since 5 Nov 2026; in three tests without a card it aired such an item on its
-                time, and no schedule there starts far enough ahead to show it on air. The second unit has
-                neither fix.
+                time, and no schedule there starts far enough ahead to show it on air. The second unit
+                has run both fixes since 15 Dec 2026.
               </li>
               <li>
                 <strong>On the first unit every item aired 41&ndash;58&nbsp;ms after its instant</strong>
@@ -1041,18 +1056,20 @@
                 instants. The fix also cut two frames from each of the first eleven items after a start on
                 a schedule with no times; that was fixed on the first unit at 11:20&nbsp;UTC. Its test passed
                 there, read 6 Nov 2026: in the run of 5&ndash;6 Nov all 372 starts read, 18 of them fixed-time
-                items, were on their instants. The second unit
-                runs the code from before all of this, with none of these fixes, and was not measured.
+                items, were on their instants. The second unit ran the code from before all of this
+                until 15 Dec 2026, and has run all of these fixes since; its starts have not been
+                measured, before that day or after it.
               </li>
               <li>
-                <strong>A fixed-time item that follows a source faster than its channel airs late</strong>:
-                it waits for that source, which plays slow, and is late by as much as the source has fallen
-                behind &mdash; 2.5 and 3.9&nbsp;s in two tests (RET-128, found without a card on 13 Oct 2026).
-                On the second unit that holds for every faster source. On the first unit since 6 Nov 2026 a
-                faster source airs for its scheduled length, and the same two tests, again without a card, then
-                aired the fixed-time item on time; a source whose stated frame rate disagrees with its average
-                still airs slow there, and a fixed-time item after a faster source has not been measured on
-                air.
+                <strong>A fixed-time item that followed a source faster than its channel aired
+                late</strong>: it waited for that source, which played slow, and was late by as much as
+                the source had fallen behind &mdash; 2.5 and 3.9&nbsp;s in two tests (RET-128, found without a card on 13 Oct 2026).
+                On the first unit since 6 Nov 2026, and on the second since 15 Dec 2026, a faster source
+                airs for its scheduled length, and the same two tests, again without a card, then aired
+                the fixed-time item on time; a source whose stated frame rate disagrees with its average
+                still airs slow, and a fixed-time item after a faster source has not been measured on
+                air. The second unit&rsquo;s schedule holds neither a source faster than its channels
+                nor a fixed-time item.
               </li>
               <li>
                 <strong>An item due less than a frame after the one before it ends started at once</strong>, on the
@@ -1061,29 +1078,31 @@
                 After several items each ending a little short, that could add up to a frame or two of
                 emergency material between programmes (the <a href="/archive/moved-freeze-2026-10-15/">archive
                 entry of 15 Oct 2026</a> has how we found it). Since 6 Nov 2026 such an item airs on its own
-                frame there, the frame before it held once. The second unit&rsquo;s build never had that
-                rule.
+                frame there, the frame before it held once. No build the second unit has run had that rule.
               </li>
               <li>
                 <strong>A step in the system clock after the engine has started</strong>, measured without a
-                card on 10 Oct 2026. On the build the second unit runs, every time the engine publishes stays
-                on the offset it took at its start: after a 2&nbsp;s forward step it aired fixed-time items late
+                card on 10 Oct 2026. On the build the second unit ran until 15 Dec 2026, every time the
+                engine published stayed on the offset it took at its start: after a 2&nbsp;s forward
+                step it aired fixed-time items late
                 for about three minutes, by up to the step, and after a backward one its output froze for the
-                step&rsquo;s length. The first unit&rsquo;s build, since 11 Oct 2026, takes a step on its next
-                frame and records it in the log; the items after it air early or late by the step until the
+                step&rsquo;s length. The first unit&rsquo;s build, since 11 Oct 2026, and the
+                second&rsquo;s, since 15 Dec 2026, takes a step on its next frame and records it in the
+                log; the items after it air early or late by the step until the
                 next fixed-time item, which airs on its time. Until 5 Nov 2026 a backward step longer than the
-                engine had been running still froze that build&rsquo;s output, and an item could air again after
-                one; since 5 Nov 2026 the first unit&rsquo;s build does neither, tested without a card, as no step
-                has happened on air.
+                engine had been running still froze the first unit&rsquo;s output, and an item could air
+                again after one; its build since 5 Nov 2026 does neither, nor does the one the second
+                unit now runs, tested without a card, as no step has been seen on air.
               </li>
               <li>
-                <strong>After a restart the second unit plays its schedule again from the first item</strong>,
-                whatever the time &mdash; a crash, a power cut or a deliberate stop alike &mdash; and every item
-                after it is late until the next fixed-time item. Since 6 Nov 2026 the first unit&rsquo;s engine
+                <strong>After a restart the engine played its schedule again from the first
+                item</strong>, whatever the time &mdash; a crash, a power cut or a deliberate stop alike
+                &mdash; and every item after it was late until the next fixed-time item. Since 6 Nov 2026 the first unit&rsquo;s engine
                 cuts back in where the schedule is, and since 9 Nov 2026 it joins an item begun just before the
                 restart and records the items it passed over, or says why it cannot (the <a href="/archive/restart-resume-2026-11-09/">archive
-                entry of 9 Nov 2026</a> has how it works, and the fault its test missed). That unit&rsquo;s own
-                schedules have not exercised it on air.
+                entry of 9 Nov 2026</a> has how it works, and the fault its test missed). The second
+                unit&rsquo;s engine has had all of this since 15 Dec 2026. Neither unit&rsquo;s own
+                schedules have exercised it on air.
               </li>
               <li>
                 <strong>A stall just before a fixed-time item makes it air late</strong> (RET-167, found without
@@ -1092,12 +1111,14 @@
                 takes the same time back; the item starts late, and nothing after it makes the time up. In two
                 runs on a development laptop, with a 300&nbsp;ms stall made on purpose 400&nbsp;ms before a
                 fixed-time item while emergency material was on air, that item aired 220&nbsp;ms late and the
-                next fixed-time item, three seconds on, 180&nbsp;ms late. The first unit&rsquo;s engine has the
-                same code, by our reading of it, and how often a stall falls there on air is not measured. A change
+                next fixed-time item, three seconds on, 180&nbsp;ms late. Until 14 Dec 2026 the first unit&rsquo;s
+                engine had the same code, by our reading of it, and how often a stall fell there on air was not measured. A change
                 built on 29 Nov 2026 and tested without a card puts the fixed-time items after it back on time (in
                 those runs the next one, 180&nbsp;ms late before, aired on its frame); the first is still late by
-                what the stall cost. It is on neither unit. The second
-                unit&rsquo;s build is older and has not been read for this.
+                what the stall cost. It has run on the first unit since 14 Dec 2026, and has not been
+                measured there on air. The engine the second unit has run since 15 Dec 2026 has the code
+                the first unit&rsquo;s had, by the same reading, and not the change; that unit&rsquo;s
+                schedule holds no fixed-time item.
               </li>
             </ul>
           </div>
@@ -1107,20 +1128,21 @@
 
         <div class="reg-item">
           <h3>A faster source plays at its own speed</h3>
-          <p class="reg-why">A source faster than the channel&rsquo;s output rate airs slow, by the ratio
-            of the two rates (0.834&times; for a 59.94 source on a 50 channel, 4 Aug 2026, RET-128). On the
-            first unit since 6 Nov 2026 it does not: each channel frame &mdash; each field, on an interlaced
+          <p class="reg-why">A source faster than the channel&rsquo;s output rate aired slow, by the
+          ratio of the two rates (0.834&times; for a 59.94 source on a 50 channel, 4 Aug 2026, RET-128),
+          on the first unit until 6 Nov 2026 and on the second until 15 Dec 2026. Since then each
+          channel frame &mdash; each field, on an interlaced
             channel &mdash; shows the source frame due at its time, so the source airs at its own speed and for
-            its scheduled length, with fewer of its frames and less even motion. In the 24 hours from that
-            evening a 29.97 clip on the first unit&rsquo;s 1080i50 channel aired 264 times, each for exactly its
+            its scheduled length, with fewer of its frames and less even motion. In the 24 hours from
+            the evening of 6 Nov 2026 a 29.97 clip on the first unit&rsquo;s 1080i50 channel aired 264
+            times, each for exactly its
             750&nbsp;frames, where the build before had aired it for 899. A source whose stated frame rate
-            disagrees with its average still airs slow. The engine does not refuse a faster source; on the
-            first unit it reports each one in its log, at start-up and when a playlist is loaded while it
-            plays. The second unit has none of this: it airs every faster source slow, and flags one in its
-            log only for the items it checks at start-up &mdash; by default the first 30, and any due within
-            30 minutes.</p>
-          <p class="reg-earn"><span>Would earn it:</span> the same on the second unit; and a fixed-time item
-            after a faster source measured on time on air.</p>
+            disagrees with its average still airs slow. The engine does not refuse a faster source; it
+            reports each one in its log, at start-up and when a playlist is loaded while it plays. The
+            second unit&rsquo;s schedule holds no source faster than its channels, so none of this has
+            been exercised there on air.</p>
+          <p class="reg-earn"><span>Would earn it:</span> a faster source aired at its own speed on the
+          second unit; and a fixed-time item after a faster source measured on time on air.</p>
         </div>
 
         <div class="reg-item">
@@ -1150,10 +1172,11 @@
             frame late for good, as before the fix. And a stall of the whole engine of about half a second or
             more that it does ride out leaves a hole in that day&rsquo;s as-run log, which our verifier then
             fails (found on 25 Nov 2026 in the logs of the bench&rsquo;s own stalls; the
-            <a href="/as-run.html">as-run page</a> has the rule). The change for the first limit has run on the
-            first unit since 10 Dec 2026; it was tested on the bench, and has not been seen working on a unit.
-            The change for the second is built and tested on the bench, and is on no unit. The second unit has
-            none of this.</p>
+            <a href="/as-run.html">as-run page</a> has the rule). The change for the first limit has run
+            on the first unit since 10 Dec 2026, and the change for the second limit since 12 Dec 2026;
+            each was tested on the bench, and neither has been seen working on a unit. The second unit has
+            run the fix, with the change for the first limit, since 15 Dec 2026. It does not have the
+            change for the second limit, so a stall of that kind would still leave a hole in its log.</p>
           <p class="reg-earn"><span>Would earn it:</span> the cause found, and a stall repeated on purpose
             that the outputs ride out without dropping frames.</p>
         </div>
@@ -1164,7 +1187,8 @@
             is proven on hardware &mdash; the sound across a change of source rate carried a defect for
             sixty days, found and fixed on 16 Sep 2026 (the audio-continuity row above). Until 5 Oct 2026
             the engine bound one output rate per box; from then the first unit&rsquo;s engine runs rates
-            that divide one another from one tick, and the second unit&rsquo;s still binds one. As of
+            that divide one another from one tick, as the second unit&rsquo;s can since 15 Dec 2026,
+            though its four outputs all run at one. As of
             27 Sep 2026 no 1001-family (NTSC) frame had been on the wire from it. This row is about one specific edge, so
             here is the whole map rather than a caveat that sounds bigger than it is.</p>
           <div class="matrix" role="table" aria-label="Frame-rate combinations by sync mode">
@@ -1221,18 +1245,17 @@
         <div class="reg-item">
           <h3>Uptime and reliability figures</h3>
           <p class="reg-why">Our internal threshold for saying &ldquo;reliable&rdquo; is 90 days
-            continuous. The longest run we can evidence is the second unit&rsquo;s run begun at
-            00:43&nbsp;UTC on 5 Nov 2026, and the evidence table&rsquo;s longest-run row has its length
-            as last read, with the time it was read; the service manager and the engine&rsquo;s frame
-            counter agree on it, and its as-run log has not been verified over it. On 23 Nov 2026 it
+            continuous. The longest run we can evidence is the second unit&rsquo;s of 5 Nov to 15 Dec
+            2026, 974 hours, which ended when we stopped the engine to put a newer one on; the evidence
+            table&rsquo;s longest-run row has how it was derived. The service manager and the
+            engine&rsquo;s frame counter agree on it, and its as-run log has not been verified over it. On 23 Nov 2026 it
             passed the second unit&rsquo;s earlier run of 433 hours, which ended in a crash (the
             register&rsquo;s crash row). The longest the as-run chain itself evidences is 339
             hours, on the first unit in August. These figures are dated on purpose: runs get longer,
             and a number stated as current would be wrong the next time one does. This row said 39
             hours until 21 August, which was true when written on 1 August and had been beaten twice
             before anyone re-derived it, 339 hours until 29 October, after the 433 had stood for two
-            weeks, and the 433-hour crash run until 23 November, when the second unit&rsquo;s present
-            run passed it; from then until we corrected it on 8 Dec 2026, it gave that run as 433 hours while the run
+            weeks, and the 433-hour crash run until 23 November, when the run of 5 November passed it; from then until we corrected it on 8 Dec 2026, it gave that run as 433 hours while the run
             went on. What does not move is the argument &mdash; until a run reaches 90 days, we do not
             use the word.</p>
           <p class="reg-earn"><span>Would earn it:</span> 90 days. There is no shortcut and we
@@ -1721,8 +1744,8 @@
     renderRun(snap, ageHours);
   }
 
-  const RUN_RECORD_H = 433.678;
-  const RUN_SINCE = '2026-11-05T00:43:20Z';
+  const RUN_RECORD_H = 974.858;
+  const RUN_SINCE = '2026-12-15T15:34:53Z';
   const runCells = { v: document.getElementById('run-v'), src: document.getElementById('run-src') };
   const runStatic = { v: runCells.v && runCells.v.innerHTML, src: runCells.src && runCells.src.innerHTML };
   const utc = (iso) => iso.replace('T', ' ').replace(/:\d\dZ$/, ' UTC');
@@ -1753,8 +1776,8 @@
             + (pr.restarts === 1 ? '' : 's') + ' before it')
         + ', and the engine\u2019s own frame counter reads ' + pr.frames.toLocaleString('en-GB') + ' at '
         + Math.round(1e9 / pr.frame_ns) + '\u00a0fps (' + pr.hours.toFixed(2) + '\u00a0h); its as-run log has not '
-        + 'been verified over it. It passed the run before it on the same unit, 433\u00a0h (27 Sep\u201315 Oct 2026, '
-        + '433.68\u00a0h), which ended in the engine crash in the register below.';
+        + 'been verified over it. It passed the run before it on the same unit, 974\u00a0h (5 Nov\u201315 Dec 2026, '
+        + '974.86\u00a0h), which ended when we stopped the engine to put a newer one on.';
       return;
     }
     if (fresh && pr.since !== RUN_SINCE && ended && ended.since === RUN_SINCE && ended.hours > RUN_RECORD_H) {
@@ -1764,7 +1787,7 @@
         + '\u00a0h by the engine\u2019s own frame counter (' + ended.frames.toLocaleString('en-GB') + ' at '
         + Math.round(1e9 / ended.frame_ns) + '\u00a0fps), the service manager agreeing to within a minute; it ended '
         + 'between that reading and ' + utc(pr.since) + ', when the unit\u2019s next run began, so this is a floor. It '
-        + 'passed the run before it, 433\u00a0h (27 Sep\u201315 Oct 2026, 433.68\u00a0h).';
+        + 'passed the run before it, 974\u00a0h (5 Nov\u201315 Dec 2026, 974.86\u00a0h).';
       return;
     }
     runCells.v.innerHTML = runStatic.v;
