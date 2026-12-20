@@ -320,7 +320,7 @@
     </div>
     <div class="tool-status-block">
       <div class="status-badge">Available</div>
-      <div class="tool-version">v0.2.1 · 10 Nov 2026</div>
+      <div class="tool-version">v0.2.2 · 20 Dec 2026</div>
     </div>
   </div>
 
@@ -369,7 +369,7 @@
 
     <div>
       <div class="download-block">
-        <h3 class="download-title">Download opx-probe v0.2.1</h3>
+        <h3 class="download-title">Download opx-probe v0.2.2</h3>
         <div class="download-platform">
           <a href="https://github.com/karhu-tv/opx-probe/releases/latest/download/opx-probe-linux-x86_64.tar.gz"
              class="download-btn">
@@ -396,11 +396,12 @@
         </div>
         <div class="download-note">
           <strong>Both downloads</strong> carry FFmpeg 6.1.6, which we build ourselves, licensed LGPL
-          version 2.1 or later, and its source is on the release page. It leaves out four of FFmpeg’s own
-          components &mdash; the E-AC-3 decoder and encoder, the Dolby E decoder and the DTS decoder &mdash; so
-          those streams are named, not decoded. Each also carries the tool’s licence
+          version 2.1 or later, and its source is on the release page. It leaves out FFmpeg’s own
+          AAC and E-AC-3 decoders and encoders, and its Dolby E, DTS and HEVC decoders, so those streams are named, not
+          decoded: AAC and HEVC since 20 Dec 2026, v0.2.2. Both are covered by patent licences, and this tool never needs to
+          decode them. Each also carries the tool’s licence
           (<code>LICENCE.txt</code>: free for any purpose, commercial included, no warranty) and the
-          licences of the parts made by others. Since 10 Nov 2026, v0.2.1.<br><br>
+          licences of the parts made by others, as each has since 10 Nov 2026, v0.2.1.<br><br>
           <strong>Linux:</strong> needs 64-bit Linux with glibc 2.35 or later, as Ubuntu 22.04 and later
           have; tested on Ubuntu 24.04. No <code>apt install</code> needed: FFmpeg is in the archive’s
           <code>lib</code> folder. <strong>Windows:</strong> tested on Windows 11; keep the four DLLs
@@ -422,8 +423,8 @@
   </div>
 
   <div class="known-issues" id="opx-probe-issues">
-    <h3 class="ki-title">Known issues in opx-probe 0.2.0 and 0.2.1</h3>
-    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, and to 0.2.1 (10 Nov 2026, the same source) but for the last two, which it fixes</div>
+    <h3 class="ki-title">Known issues in opx-probe 0.2.0 to 0.2.2</h3>
+    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, to 0.2.1 (10 Nov 2026) and to 0.2.2 (20 Dec 2026), but for the last two, fixed in 0.2.1, and the two marked “since 0.2.2”, which are new in it</div>
     <ul class="ki-list">
       <li><strong>A false “will reject” line.</strong> The line <code>Rytmi v1 will reject this file</code>
         is wrong: Rytmi does not reject such a file. The line prints whenever any stream starts at a
@@ -442,6 +443,13 @@
       <li><strong>Edit lists.</strong> The start-offset check does not read MP4/MOV edit lists. A
         stream-copy trim that carries a real edit list passes, reports <code>has_edit_list: false</code>,
         and counts the frames its edit list discards.</li>
+      <li><strong>HEVC outside MP4, MOV and Matroska, since 0.2.2.</strong> In a transport stream or FLV the picture
+        size is not read: the report says so, and <code>--json</code> gives <code>null</code> for <code>width</code> and
+        <code>height</code>. A raw <code>.hevc</code> or <code>.h265</code> file does not open, and in an MPEG program
+        stream the picture is not found. In MP4, MOV and Matroska all of it is read as before.</li>
+      <li><strong>HE-AAC that its own headers do not announce, since 0.2.2.</strong> It is given as the plain AAC inside
+        it: usually half the sample rate, and mono where the stereo is made from parametric data. MP4 files usually announce it.
+        Raw <code>.aac</code> files and transport streams do not.</li>
       <li><strong>MXF sidecar.</strong> The sidecar is found by file name only: <code>&lt;name&gt;.xml</code>,
         <code>&lt;name&gt;_shim.xml</code>, or a <code>shim.xml</code> in the same folder, so one
         <code>shim.xml</code> is reported against every MXF beside it. Any well-formed XML counts as a
@@ -486,7 +494,7 @@
     </div>
     <div class="tool-status-block">
       <div class="status-badge">Available</div>
-      <div class="tool-version">v0.2.3 &middot; 10 Nov 2026</div>
+      <div class="tool-version">v0.2.4 &middot; 20 Dec 2026</div>
     </div>
   </div>
 
@@ -532,7 +540,7 @@
 
     <div>
       <div class="download-block">
-        <h3 class="download-title">Download opx-drift v0.2.3</h3>
+        <h3 class="download-title">Download opx-drift v0.2.4</h3>
         <div class="download-platform">
           <a href="https://github.com/karhu-tv/opx-drift/releases/latest/download/opx-drift-linux-x86_64.tar.gz"
              class="download-btn">
@@ -559,10 +567,11 @@
         </div>
         <div class="download-note">
           <strong>Both downloads</strong> carry FFmpeg 6.1.6, which we build ourselves, licensed LGPL
-          version 2.1 or later, and its source is on the release page. It leaves out four of FFmpeg&rsquo;s
-          own components &mdash; the E-AC-3 decoder and encoder, the Dolby E decoder and the DTS decoder
-          &mdash; so those streams are named, not decoded. Each also carries the tool&rsquo;s licence (<code>LICENCE.txt</code>: free for any purpose, commercial included, no warranty) and the
-          licences of the parts made by others. Since 10 Nov 2026, v0.2.3.<br><br>
+          version 2.1 or later, and its source is on the release page. It leaves out FFmpeg&rsquo;s own
+          AAC and E-AC-3 decoders and encoders, and its Dolby E, DTS and HEVC decoders, so those streams are named, not
+          decoded: AAC and HEVC since 20 Dec 2026, v0.2.4. Both are covered by patent licences, and this tool never needs to
+          decode them. Each also carries the tool&rsquo;s licence (<code>LICENCE.txt</code>: free for any purpose, commercial included, no warranty) and the
+          licences of the parts made by others, as each has since 10 Nov 2026, v0.2.3.<br><br>
           <strong>Linux:</strong> needs 64-bit Linux with glibc 2.35 or later, as Ubuntu 22.04 and later
           have; tested on Ubuntu 24.04. No <code>apt install</code> needed: FFmpeg is in the archive&rsquo;s
           <code>lib</code> folder. <strong>Windows:</strong> tested on Windows 11; keep the four DLLs
@@ -583,8 +592,8 @@
   </div>
 
   <div class="known-issues" id="opx-drift-issues">
-    <h3 class="ki-title">Known issues in opx-drift 0.2.2 and 0.2.3</h3>
-    <div class="ki-date">Added 29 Sep 2026 &middot; they apply to the published 0.2.2 binary, and to 0.2.3 (10 Nov 2026, the same analysis) but for the last two, which it fixes</div>
+    <h3 class="ki-title">Known issues in opx-drift 0.2.2 to 0.2.4</h3>
+    <div class="ki-date">Added 29 Sep 2026 &middot; they apply to the published 0.2.2 binary, to 0.2.3 (10 Nov 2026) and to 0.2.4 (20 Dec 2026), but for the last two, fixed in 0.2.3, the one on MKV and FLV, fixed in 0.2.4, and the two marked “since 0.2.4”, which are new in it</div>
     <ul class="ki-list">
       <li><strong><code>sync</code> measures drift, not a constant offset.</strong> Drift means a change in
         A/V alignment across the file. Each track is anchored at its own first packet, so a file whose
@@ -600,11 +609,25 @@
         In <code>sync</code> the same slope appears as an A/V differential and can be reported as an
         EBU R37 crossing. On 29 Sep 2026 one dropped frame at the midpoint of a 500-frame 50p TS read
         +2066&nbsp;ppm and 499 steps.</li>
-      <li><strong>AAC in MKV or FLV.</strong> <code>sync</code> reports a false audio drift of about
+      <li><strong>AAC in MKV or FLV, fixed in 0.2.4, 20 Dec 2026.</strong> Before it, <code>sync</code> reported a false audio drift of about
         1.6&nbsp;%, and an EBU R37 breach, on AAC audio in Matroska (MKV) or FLV, because those containers
         round each AAC packet&rsquo;s duration to the millisecond. A lossless remux of a clean MP4 failed
         this way on 29 Sep 2026. In the same tests AAC in MP4, MOV and TS read clean, as did PCM audio in
-        MXF and Opus audio in WebM.</li>
+        MXF and Opus audio in WebM. The same kind of false drift was reported on any sound
+        in them whose packets are not a whole number of milliseconds (uncompressed, Vorbis, DTS, MP3 and AC-3 at 44.1 kHz,
+        much FLAC), on Windows Media files, and, by a few hundred ppm, on transport streams with sound at 44.1 kHz or a
+        rate of its family (22.05, 88.2). <strong>If 0.2.3 or earlier told you such a file
+        was out of sync, run it again.</strong></li>
+      <li><strong>Sound whose packets nothing states the exact length of, since 0.2.4:</strong> Windows Media, and Apple
+        Lossless in MKV. A slow drift cannot be told from the container&rsquo;s rounding: the report says that it was not
+        measured. Gaps and jumps are still looked for. (Where an MKV gives no length for Apple Lossless packets its sound is
+        not analysed, and the report says so, as before.) Exit 0 there means that none was found, not that the sound does
+        not drift.</li>
+      <li><strong>Short gaps in MKV, FLV and Windows Media sound, since 0.2.4.</strong> One shorter than about 3.5 ms may
+        not be found; before, the line was 1 ms.</li>
+      <li><strong>Several packets of sound to a block, in MKV.</strong> Some healthy files still read as having steps:
+        Vorbis from three packets to a block, and AC-3, E-AC-3 and FLAC where the file gives no length for a packet.
+        0.2.3 and earlier read them the same way.</li>
       <li><strong>VFR.</strong> VFR is recognised only when FFmpeg reports no frame rate. A variable-rate
         file that declares a nominal rate is analysed at that rate: <code>file</code> reports steps and
         exits 1, not 2, and <code>sync</code> can report a false R37 breach.</li>
