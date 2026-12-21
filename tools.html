@@ -320,7 +320,7 @@
     </div>
     <div class="tool-status-block">
       <div class="status-badge">Available</div>
-      <div class="tool-version">v0.2.2 · 20 Dec 2026</div>
+      <div class="tool-version">v0.2.3 · 21 Dec 2026</div>
     </div>
   </div>
 
@@ -330,9 +330,7 @@
         opx-probe reads media files directly via libavformat — no shell-out to ffprobe,
         no subprocess overhead. It returns container duration, video codec and frame rate,
         audio configuration, fields from an XML sidecar beside an MXF, and whether any stream
-        starts at a non-zero time, which it reports as an edit list. MPEG-TS has no edit lists,
-        yet all 9 .ts files we tried on 27 Sep 2026 tripped it, as did the Matroska and FLV
-        files we tried on 29 Sep 2026.
+        of an MP4 or MOV starts at a non-zero time.
         Run preflight against a target format (<code>--house</code>) to check a file before ingest.
         JSON output for scripting and pipeline integration.
       </p>
@@ -340,7 +338,7 @@
       <ul class="feature-list">
         <li>Container and stream inspection — H.264, MPEG-2, ProRes, DNxHD</li>
         <li>MXF with an XML sidecar, found by file name — programme title and audio track layout; AFD, subtitles and rights expiry only under field names AS-11 does not use (see known issues)</li>
-        <li>Preflight against a target format — frame rate, audio sample rate, stream start offset (reported as an edit list), VFR; resolution and scan type are not checked</li>
+        <li>Preflight against a target format — frame rate, audio sample rate, stream start offset in MP4 and MOV, VFR; resolution and scan type are not checked</li>
         <li>JSON output for scripting and pipeline integration</li>
         <li>Exit codes: 0 = clean, 1 = preflight fail, 2 = probe error</li>
         <li>No installation — unpack and run; FFmpeg's libraries come in the download</li>
@@ -369,7 +367,7 @@
 
     <div>
       <div class="download-block">
-        <h3 class="download-title">Download opx-probe v0.2.2</h3>
+        <h3 class="download-title">Download opx-probe v0.2.3</h3>
         <div class="download-platform">
           <a href="https://github.com/karhu-tv/opx-probe/releases/latest/download/opx-probe-linux-x86_64.tar.gz"
              class="download-btn">
@@ -423,13 +421,14 @@
   </div>
 
   <div class="known-issues" id="opx-probe-issues">
-    <h3 class="ki-title">Known issues in opx-probe 0.2.0 to 0.2.2</h3>
-    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, to 0.2.1 (10 Nov 2026) and to 0.2.2 (20 Dec 2026), but for the last two, fixed in 0.2.1, and the two marked “since 0.2.2”, which are new in it</div>
+    <h3 class="ki-title">Known issues in opx-probe 0.2.0 to 0.2.3</h3>
+    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, to 0.2.1 (10 Nov 2026), to 0.2.2 (20 Dec 2026) and to 0.2.3 (21 Dec 2026), but for the first, fixed in 0.2.3, the last two, fixed in 0.2.1, and the two marked “since 0.2.2”, which are new in it</div>
     <ul class="ki-list">
-      <li><strong>A false “will reject” line.</strong> The line <code>Rytmi v1 will reject this file</code>
-        is wrong: Rytmi does not reject such a file. The line prints whenever any stream starts at a
-        non-zero time: every MPEG-TS file we tried, and the Matroska and FLV files we tried on
-        29 Sep 2026, including a fresh MKV encode, which <code>--house</code> also fails.</li>
+      <li><strong>A false “will reject” line, fixed in 0.2.3, 21 Dec 2026.</strong> Before it, the line
+        <code>Rytmi v1 will reject this file</code> was wrong: Rytmi does not reject such a file. It printed
+        whenever any stream starts at a non-zero time: every MPEG-TS file we tried, and the Matroska and FLV
+        files we tried on 29 Sep 2026, including a fresh MKV encode, which <code>--house</code> also failed.
+        <strong>If 0.2.2 or earlier failed a file for an edit list, run it again.</strong></li>
       <li><strong>Several files: only the last is probed.</strong> Given several files, 0.2.0 probes only
         the last and ignores the others without a message, so <code>opx-probe *.mxf --house 1080i50</code>
         can print PASSED and exit 0 over files it never opened. Pass one file per run:
