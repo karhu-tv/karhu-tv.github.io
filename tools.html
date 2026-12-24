@@ -320,7 +320,7 @@
     </div>
     <div class="tool-status-block">
       <div class="status-badge">Available</div>
-      <div class="tool-version">v0.2.3 · 21 Dec 2026</div>
+      <div class="tool-version">v0.2.4 · 24 Dec 2026</div>
     </div>
   </div>
 
@@ -367,7 +367,7 @@
 
     <div>
       <div class="download-block">
-        <h3 class="download-title">Download opx-probe v0.2.3</h3>
+        <h3 class="download-title">Download opx-probe v0.2.4</h3>
         <div class="download-platform">
           <a href="https://github.com/karhu-tv/opx-probe/releases/latest/download/opx-probe-linux-x86_64.tar.gz"
              class="download-btn">
@@ -396,7 +396,7 @@
           <strong>Both downloads</strong> carry FFmpeg 6.1.6, which we build ourselves, licensed LGPL
           version 2.1 or later, and its source is on the release page. It leaves out FFmpeg’s own
           AAC and E-AC-3 decoders and encoders, and its Dolby E, DTS and HEVC decoders, so those streams are named, not
-          decoded: AAC and HEVC since 20 Dec 2026, v0.2.2. Both are covered by patent licences, and this tool never needs to
+          decoded (DTS in a transport stream is not even found: see the known issues): AAC and HEVC since 20 Dec 2026, v0.2.2. Both are covered by patent licences, and this tool never needs to
           decode them. Each also carries the tool’s licence
           (<code>LICENCE.txt</code>: free for any purpose, commercial included, no warranty) and the
           licences of the parts made by others, as each has since 10 Nov 2026, v0.2.1.<br><br>
@@ -421,18 +421,23 @@
   </div>
 
   <div class="known-issues" id="opx-probe-issues">
-    <h3 class="ki-title">Known issues in opx-probe 0.2.0 to 0.2.3</h3>
-    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, to 0.2.1 (10 Nov 2026), to 0.2.2 (20 Dec 2026) and to 0.2.3 (21 Dec 2026), but for the first, fixed in 0.2.3, the last two, fixed in 0.2.1, and the two marked “since 0.2.2”, which are new in it</div>
+    <h3 class="ki-title">Known issues in opx-probe 0.2.0 to 0.2.4</h3>
+    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, to 0.2.1 (10 Nov 2026), to 0.2.2 (20 Dec 2026), to 0.2.3 (21 Dec 2026) and to 0.2.4 (24 Dec 2026), but for those that say which version fixed them, and those marked “since” a version, which are not in the ones before it</div>
     <ul class="ki-list">
       <li><strong>A false “will reject” line, fixed in 0.2.3, 21 Dec 2026.</strong> Before it, the line
         <code>Rytmi v1 will reject this file</code> was wrong: Rytmi does not reject such a file. It printed
         whenever any stream starts at a non-zero time: every MPEG-TS file we tried, and the Matroska and FLV
         files we tried on 29 Sep 2026, including a fresh MKV encode, which <code>--house</code> also failed.
         <strong>If 0.2.2 or earlier failed a file for an edit list, run it again.</strong></li>
-      <li><strong>Several files: only the last is probed.</strong> Given several files, 0.2.0 probes only
-        the last and ignores the others without a message, so <code>opx-probe *.mxf --house 1080i50</code>
-        can print PASSED and exit 0 over files it never opened. Pass one file per run:
-        <code>for f in *.mxf; do opx-probe "$f" --house 1080i50 || echo "FAIL $f"; done</code>.</li>
+      <li><strong>Several files: only the last was probed, fixed in 0.2.4, 24 Dec 2026.</strong> Given several files,
+        0.2.3 and earlier probed only the last and ignored the others without a message, so
+        <code>opx-probe *.mxf --house 1080i50</code> could print PASSED and exit 0 over files it never opened.
+        0.2.4 reports each, and its exit code is the worst of theirs. <strong>If you have run 0.2.3 or earlier
+        over several files at once, run them again.</strong></li>
+      <li><strong>Sound that begins late in a transport stream, fixed in 0.2.4, 24 Dec 2026.</strong> Where the first
+        of it came after 5 MB of the file or seven seconds, 0.2.3 and earlier reported no audio stream. 0.2.4 looks
+        up to 64 MB or a minute into such a file; sound that begins later than that is still not found.
+        Found on 22 Dec 2026.</li>
       <li><strong>VFR.</strong> VFR is flagged only when FFmpeg reports no frame rate at all. A
         variable-rate file that declares a nominal rate, such as a typical phone or screen capture or a
         stream whose rate changes part-way, passes preflight.</li>
@@ -446,9 +451,22 @@
         size is not read: the report says so, and <code>--json</code> gives <code>null</code> for <code>width</code> and
         <code>height</code>. A raw <code>.hevc</code> or <code>.h265</code> file does not open, and in an MPEG program
         stream the picture is not found. In MP4, MOV and Matroska all of it is read as before.</li>
-      <li><strong>HE-AAC that its own headers do not announce, since 0.2.2.</strong> It is given as the plain AAC inside
-        it: usually half the sample rate, and mono where the stereo is made from parametric data. MP4 files usually announce it.
-        Raw <code>.aac</code> files and transport streams do not.</li>
+      <li><strong>HE-AAC that its own headers do not announce, in 0.2.2 and 0.2.3; fixed in 0.2.4, 24 Dec 2026, but for the
+        cases below.</strong> Those two gave it as the plain AAC inside it: usually half the sample rate, and mono where the
+        stereo is made from parametric data, so <code>--house</code> could fail a good file. MP4 files usually announce it.
+        Raw <code>.aac</code> files and transport streams do not. 0.2.4 finds it in the sound itself. Where it cannot tell, it
+        gives the lower rate and says that the true one may be twice it (<code>sample_rate_may_be_twice</code> in
+        <code>--json</code>): more than two channels at 24 kHz or under, AAC in LATM, under eight AAC frames, a pipe, and sound
+        that is the same from frame to frame. <code>--house</code> goes by the lower rate there and fails the file, so look for
+        that line before you reject one. One rare way of packing it, with a data element after the extension in each
+        frame, is still given at half its rate without a word; we know of no encoder that does it.</li>
+      <li><strong>DTS in a transport stream, since 0.2.1; added 24 Dec 2026.</strong> It is reported as no audio stream, and
+        <code>--house</code> fails the file for it. In Matroska it is named.</li>
+      <li><strong>A slideshow in a transport stream; added 24 Dec 2026.</strong> Where a picture comes only every few seconds,
+        the frame rate is reported as 90000 fps, the finest step of the format’s clock. <code>--house</code> fails such a
+        file in any case.</li>
+      <li><strong><code>--house</code> with no format; added 24 Dec 2026.</strong> <code>--help</code> and the archive’s
+        README.txt call 1080p50 its default. It has none: a bare <code>--house</code> ends with an error and exit code 2.</li>
       <li><strong>MXF sidecar.</strong> The sidecar is found by file name only: <code>&lt;name&gt;.xml</code>,
         <code>&lt;name&gt;_shim.xml</code>, or a <code>shim.xml</code> in the same folder, so one
         <code>shim.xml</code> is reported against every MXF beside it. Any well-formed XML counts as a
