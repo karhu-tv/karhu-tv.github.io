@@ -320,7 +320,7 @@
     </div>
     <div class="tool-status-block">
       <div class="status-badge">Available</div>
-      <div class="tool-version">v0.2.4 · 24 Dec 2026</div>
+      <div class="tool-version">v0.2.5 · 24 Dec 2026</div>
     </div>
   </div>
 
@@ -367,7 +367,7 @@
 
     <div>
       <div class="download-block">
-        <h3 class="download-title">Download opx-probe v0.2.4</h3>
+        <h3 class="download-title">Download opx-probe v0.2.5</h3>
         <div class="download-platform">
           <a href="https://github.com/karhu-tv/opx-probe/releases/latest/download/opx-probe-linux-x86_64.tar.gz"
              class="download-btn">
@@ -393,10 +393,12 @@
           </a>
         </div>
         <div class="download-note">
-          <strong>Both downloads</strong> carry FFmpeg 6.1.6, which we build ourselves, licensed LGPL
-          version 2.1 or later, and its source is on the release page. It leaves out FFmpeg’s own
+          <strong>Both downloads</strong> carry FFmpeg 6.1.7 since 24 Dec 2026, v0.2.5, which we build ourselves, licensed LGPL
+          version 2.1 or later, and its source is on the release page. <strong>It mends memory faults in reading damaged files that 6.1.6 has, the FFmpeg in 0.2.1 to 0.2.4.</strong>
+          We have made no file that harms this tool through one, and know of none; if you open files from people you do not know, use 0.2.5.<br><br>
+          That FFmpeg leaves out FFmpeg’s own
           AAC and E-AC-3 decoders and encoders, and its Dolby E, DTS and HEVC decoders, so those streams are named, not
-          decoded (DTS in a transport stream is not even found: see the known issues): AAC and HEVC since 20 Dec 2026, v0.2.2. Both are covered by patent licences, and this tool never needs to
+          decoded: AAC and HEVC since 20 Dec 2026, v0.2.2. Both are covered by patent licences, and this tool never needs to
           decode them. Each also carries the tool’s licence
           (<code>LICENCE.txt</code>: free for any purpose, commercial included, no warranty) and the
           licences of the parts made by others, as each has since 10 Nov 2026, v0.2.1.<br><br>
@@ -421,8 +423,8 @@
   </div>
 
   <div class="known-issues" id="opx-probe-issues">
-    <h3 class="ki-title">Known issues in opx-probe 0.2.0 to 0.2.4</h3>
-    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, to 0.2.1 (10 Nov 2026), to 0.2.2 (20 Dec 2026), to 0.2.3 (21 Dec 2026) and to 0.2.4 (24 Dec 2026), but for those that say which version fixed them, and those marked “since” a version, which are not in the ones before it</div>
+    <h3 class="ki-title">Known issues in opx-probe 0.2.0 to 0.2.5</h3>
+    <div class="ki-date">Added 29 Sep 2026 · they apply to the published 0.2.0 binary, to 0.2.1 (10 Nov 2026), to 0.2.2 (20 Dec 2026), to 0.2.3 (21 Dec 2026), to 0.2.4 (24 Dec 2026) and to 0.2.5 (24 Dec 2026), but for those that say which version fixed them, and those marked “since” a version, which are not in the ones before it</div>
     <ul class="ki-list">
       <li><strong>A false “will reject” line, fixed in 0.2.3, 21 Dec 2026.</strong> Before it, the line
         <code>Rytmi v1 will reject this file</code> was wrong: Rytmi does not reject such a file. It printed
@@ -444,6 +446,9 @@
       <li><strong>Truncated files.</strong> Preflight reads the container header, not the media. A
         truncated file whose header survives passes: on 29 Sep 2026 the first 23 % of a faststart MP4
         reported its full 10 s duration and PASSED.</li>
+      <li><strong>Damaged MP4 and MOV files, since 0.2.5; added 24 Dec 2026.</strong> Some that earlier versions refused, with
+        exit code 2, are read as far as they go, and can pass. The only sign is FFmpeg’s own warning on the error
+        output, such as <code>Sample size ... is too large</code>.</li>
       <li><strong>Edit lists.</strong> The start-offset check does not read MP4/MOV edit lists. A
         stream-copy trim that carries a real edit list passes, reports <code>has_edit_list: false</code>,
         and counts the frames its edit list discards.</li>
@@ -460,13 +465,14 @@
         that is the same from frame to frame. <code>--house</code> goes by the lower rate there and fails the file, so look for
         that line before you reject one. One rare way of packing it, with a data element after the extension in each
         frame, is still given at half its rate without a word; we know of no encoder that does it.</li>
-      <li><strong>DTS in a transport stream, since 0.2.1; added 24 Dec 2026.</strong> It is reported as no audio stream, and
-        <code>--house</code> fails the file for it. In Matroska it is named.</li>
+      <li><strong>DTS in a transport stream, in 0.2.1 to 0.2.4; fixed in 0.2.5, 24 Dec 2026.</strong> Those reported it as no
+        audio stream, and <code>--house</code> failed the file for it. 0.2.5 names it with its sample rate. Its number of
+        channels is not read, and the report says so; <code>channels</code> is <code>null</code> in <code>--json</code>.</li>
       <li><strong>A slideshow in a transport stream; added 24 Dec 2026.</strong> Where a picture comes only every few seconds,
         the frame rate is reported as 90000 fps, the finest step of the format’s clock. <code>--house</code> fails such a
         file in any case.</li>
-      <li><strong><code>--house</code> with no format; added 24 Dec 2026.</strong> <code>--help</code> and the archive’s
-        README.txt call 1080p50 its default. It has none: a bare <code>--house</code> ends with an error and exit code 2.</li>
+      <li><strong><code>--house</code> with no format, in 0.2.0 to 0.2.4; the texts fixed in 0.2.5, 24 Dec 2026.</strong>
+        <code>--help</code> and the archive’s README.txt called 1080p50 its default. It has none: a bare <code>--house</code> ends with an error and exit code 2.</li>
       <li><strong>MXF sidecar.</strong> The sidecar is found by file name only: <code>&lt;name&gt;.xml</code>,
         <code>&lt;name&gt;_shim.xml</code>, or a <code>shim.xml</code> in the same folder, so one
         <code>shim.xml</code> is reported against every MXF beside it. Any well-formed XML counts as a
@@ -511,7 +517,7 @@
     </div>
     <div class="tool-status-block">
       <div class="status-badge">Available</div>
-      <div class="tool-version">v0.2.4 &middot; 20 Dec 2026</div>
+      <div class="tool-version">v0.2.5 &middot; 24 Dec 2026</div>
     </div>
   </div>
 
@@ -557,7 +563,7 @@
 
     <div>
       <div class="download-block">
-        <h3 class="download-title">Download opx-drift v0.2.4</h3>
+        <h3 class="download-title">Download opx-drift v0.2.5</h3>
         <div class="download-platform">
           <a href="https://github.com/karhu-tv/opx-drift/releases/latest/download/opx-drift-linux-x86_64.tar.gz"
              class="download-btn">
@@ -583,8 +589,10 @@
           </a>
         </div>
         <div class="download-note">
-          <strong>Both downloads</strong> carry FFmpeg 6.1.6, which we build ourselves, licensed LGPL
-          version 2.1 or later, and its source is on the release page. It leaves out FFmpeg&rsquo;s own
+          <strong>Both downloads</strong> carry FFmpeg 6.1.7 since 24 Dec 2026, v0.2.5, which we build ourselves, licensed LGPL
+          version 2.1 or later, and its source is on the release page. <strong>It mends memory faults in reading damaged files that 6.1.6 has, the FFmpeg in 0.2.3 and 0.2.4.</strong>
+          We have made no file that harms this tool through one, and know of none; if you open files from people you do not know, use 0.2.5.<br><br>
+          That FFmpeg leaves out FFmpeg&rsquo;s own
           AAC and E-AC-3 decoders and encoders, and its Dolby E, DTS and HEVC decoders, so those streams are named, not
           decoded: AAC and HEVC since 20 Dec 2026, v0.2.4. Both are covered by patent licences, and this tool never needs to
           decode them. Each also carries the tool&rsquo;s licence (<code>LICENCE.txt</code>: free for any purpose, commercial included, no warranty) and the
@@ -609,8 +617,8 @@
   </div>
 
   <div class="known-issues" id="opx-drift-issues">
-    <h3 class="ki-title">Known issues in opx-drift 0.2.2 to 0.2.4</h3>
-    <div class="ki-date">Added 29 Sep 2026 &middot; they apply to the published 0.2.2 binary, to 0.2.3 (10 Nov 2026) and to 0.2.4 (20 Dec 2026), but for the last two, fixed in 0.2.3, the one on MKV and FLV, fixed in 0.2.4, and the two marked “since 0.2.4”, which are new in it</div>
+    <h3 class="ki-title">Known issues in opx-drift 0.2.2 to 0.2.5</h3>
+    <div class="ki-date">Added 29 Sep 2026 &middot; they apply to the published 0.2.2 binary, to 0.2.3 (10 Nov 2026), to 0.2.4 (20 Dec 2026) and to 0.2.5 (24 Dec 2026), but for the last two, fixed in 0.2.3, the one on MKV and FLV, fixed in 0.2.4, and the two marked “since 0.2.4”, which are new in it</div>
     <ul class="ki-list">
       <li><strong><code>sync</code> measures drift, not a constant offset.</strong> Drift means a change in
         A/V alignment across the file. Each track is anchored at its own first packet, so a file whose
@@ -618,6 +626,12 @@
         29 Sep 2026 a copy of our bars file with its audio 178&nbsp;ms late passed.
         <code>opx-probe --house</code> flags such a file as a non-zero stream start (reported as an edit
         list).</li>
+      <li><strong>A hole, or a slow drift, in the sound of an MP4 or MOV; added 24 Dec 2026.</strong> <code>sync</code> does not
+        find it. Those files state how long each packet of sound lasts, and <code>sync</code> measures by that: where sound
+        is missing, the packet before the hole is stated to last longer. A 1.3 second hole passed in our test. In FLV,
+        transport streams, Matroska and fragmented MP4 the same hole is found. Do not take exit code 0 on an MP4 or
+        MOV as proof that its sound has no holes. (0.2.4 and earlier did fail one rare kind, where an edit list stops
+        the sound and starts it again, for a wrong reason; 0.2.5 passes it.)</li>
       <li><strong>Dropped frames mid-file.</strong> When dropped or repeated frames sit near the middle of
         a file, or are spread through it, the slope estimate absorbs them. The report then shows a slope
         the file does not have (roughly drops &divide; frames) and, on MPEG-TS and on some MP4s (25 fps in
@@ -650,6 +664,9 @@
         exits 1, not 2, and <code>sync</code> can report a false R37 breach.</li>
       <li><strong>Truncated files.</strong> A truncated file is analysed as far as it goes and can read
         clean; the report does not say the file ended early.</li>
+      <li><strong>Damaged MP4 and MOV files, since 0.2.5; added 24 Dec 2026.</strong> Some that earlier versions refused, with
+        exit code 2, are read as far as they go, and can pass. The only sign is FFmpeg’s own warning on the error
+        output, such as <code>Sample size ... is too large</code>.</li>
       <li><strong><code>--audio-stream</code>.</strong> An index that is out of range or not audio falls
         back to video only, reports &ldquo;no audio stream in this file&rdquo;, and exits 0.</li>
       <li><strong>Exit code 101.</strong> opx-drift ends in a Rust panic with exit code 101, outside the
