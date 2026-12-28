@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Every sound sample one step out, and no meter could tell — Karhu TV</title>
+<meta name="description" content="A rounding error moved every sound sample our engine played, past our tests and our meters. How we found it, and the SDI recordings that showed it gone.">
+<link rel="canonical" href="https://karhu.tv/archive/sound-one-step-out-2026-12-08/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karhu TV">
+<meta property="og:url" content="https://karhu.tv/archive/sound-one-step-out-2026-12-08/">
+<meta property="og:title" content="Every sound sample one step out, and no meter could tell">
+<meta property="og:description" content="A rounding error moved every sound sample our engine played, past our tests and our meters. How we found it, and the SDI recordings that showed it gone.">
+<meta property="og:image" content="https://karhu.tv/og-card-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karhu TV — software broadcast playout, measured: a public register of what we don't claim.">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:section" content="Archive">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Every sound sample one step out, and no meter could tell">
+<meta name="twitter:description" content="A rounding error moved every sound sample our engine played, past our tests and our meters. How we found it, and the SDI recordings that showed it gone.">
+<meta name="twitter:image" content="https://karhu.tv/og-card-v1.png">
+
+<meta name="theme-color" content="#0A5C7A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1116" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/archive/archive.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Every sound sample was one step out, and no meter could tell: found 8 December 2026",
+ "description": "A rounding error moved every sound sample our engine played, past our tests and our meters. How we found it, and the SDI recordings that showed it gone.",
+ "datePublished": "2026-12-28",
+ "inLanguage": "en-GB",
+ "url": "https://karhu.tv/archive/sound-one-step-out-2026-12-08/",
+ "mainEntityOfPage": "https://karhu.tv/archive/sound-one-step-out-2026-12-08/",
+ "image": "https://karhu.tv/og-card-v1.png",
+ "proficiencyLevel": "Expert",
+ "isPartOf": {
+  "@type": "CollectionPage",
+  "name": "Karhu TV archive",
+  "url": "https://karhu.tv/archive/"
+ },
+ "author": {
+  "@type": "Organization",
+  "name": "Karhu TV",
+  "url": "https://karhu.tv/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Karhu TV",
+  "legalName": "Bear Media Services LTD",
+  "url": "https://karhu.tv/"
+ },
+ "temporalCoverage": "2026-02-28/2026-12-27"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the entry</a>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/">
+      <svg class="logo-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".35"/>
+        <path d="M4 22 L9 22 L9 8 L14 8 L14 22 L19 22 L19 15 L26 15"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+        <circle cx="26" cy="15" r="2.4" fill="currentColor"/>
+      </svg>
+      <span class="logo-word">karhu<span>.tv</span></span><span class="visually-hidden"> home</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="/#rytmi">Rytmi</a>
+      <a href="/player.html">Player</a>
+      <a href="/#evidence">Evidence</a>
+      <a href="/as-run.html">As-run</a>
+      <a href="/tools.html">Tools</a>
+      <a href="/hardware.html">Hardware</a>
+      <a href="/archive/" aria-current="true">Archive</a>
+      <a href="/#register">What we don't claim</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article aria-labelledby="entry-title">
+      <header class="entry-head">
+        <p class="eyebrow"><a href="/archive/">Archive</a> · <time datetime="2026-12-28">28 Dec 2026</time></p>
+        <h1 id="entry-title">Every sound sample was one step out, and no meter could tell: found 8 December 2026</h1>
+        <p class="dek">Our playout engine sent every 24-bit sound sample one step too close to zero, the smallest error the format can hold. Nobody could have heard it, and a loudness meter could not show it. We found it on 8 December 2026 while building a different kind of output, and the next day we recorded our own SDI output before and after the fix.</p>
+        <p class="stamp">Written once, on the date above. Corrections are added at the end as dated addenda, and nothing above them is changed silently.</p>
+      </header>
+
+      <div class="entry-body">
+<section>
+<h2>What was wrong</h2>
+<p>SDI carries our sound as 24-bit whole numbers. Inside the engine each sample is held as a fraction of full scale, and just before the output it is turned back into a whole number. The multiplier for that is 2<sup>23</sup>, or 8,388,608. Ours was one less, 8,388,607, and anything left after the decimal point was cut off instead of rounded.</p>
+<p>Together those two slips moved every sample from a 24-bit file one step towards zero: 100 left as 99, and &minus;100 as &minus;99. Only silence was right. A 24-bit sample can take 16,777,216 values, and when we ran all of them through that code on 8 December 2026, every one but zero came out wrong by exactly one.</p>
+<p>Sound from 16-bit files was moved the same way. Compressed sound such as AAC has no exact 24-bit value to keep, but it too was cut off where it should have been rounded.</p>
+</section>
+<section>
+<h2>Why nobody noticed</h2>
+<p>One 24-bit step is about 138.5&nbsp;dB below full scale. Play the programme so loud that full scale reaches 130&nbsp;dB, around the threshold of pain, and the error is still below what an ear can detect. A loudness meter is no better: at full scale it reads about a millionth of a decibel low.</p>
+<p>Our own tests should have caught it, and they did not. The tests of that step worked out the answer they expected with the same sum as the code. They agreed with it, error and all.</p>
+</section>
+<section>
+<h2>Where it did matter</h2>
+<ul>
+<li><strong>A comparison with the file.</strong> Set our output against its source, sample by sample, and every sample that was not silence differed.</li>
+<li><strong>Equipment that keeps 16 bits.</strong> With a 16-bit file, a device that keeps only the top 16 of our 24 bits lost a whole 16-bit step on every positive sample. That is a larger error, about 90&nbsp;dB below full scale.</li>
+<li><strong>Data carried as sound.</strong> Dolby&nbsp;E, for one, travels in place of the samples and does not survive having them changed. We have never claimed to pass it. With this fault we could not have.</li>
+</ul>
+</section>
+<section>
+<h2>How we found it</h2>
+<p>We were building a second kind of output, one that sends the engine&rsquo;s sound over a network instead of through the SDI card. Its first tests compared the samples that arrived with the samples in the file, a comparison we had never made on the card&rsquo;s output. Every one that was not silence was a step out.</p>
+<p>The notes from that work blamed the decoder. The review we ran on it the same night, 8 December 2026, checked the decoder and found it exact. The fault was in the step after it, which both outputs share.</p>
+<p>That line of code was written on 28 February 2026, and our first picture on SDI was on 19 March 2026. So every SDI output we had ever made carried the fault.</p>
+</section>
+<section>
+<h2>Proving it on the cable</h2>
+<p>Our first unit can record itself: one of its SDI outputs is cabled back into an input on the same card. We recorded 16 seconds of a clip whose sound we have sample for sample, once on the old engine and once on the new one, about five minutes apart, and compared each recording with the file. We had written down both answers beforehand. The old engine had to show the fault, or the comparison could not be trusted to show that it had gone.</p>
+<table class="facts">
+<thead><tr><th scope="col">Recording</th><th scope="col">Result</th><th scope="col">When and how</th></tr></thead>
+<tbody>
+<tr><th scope="row">Before the fix</th><td class="v">767,939 of 768,000 one step towards zero</td><td class="src">9 Dec 2026, one channel at 48&nbsp;kHz off the SDI cable. The other 61 samples were zero, and right.</td></tr>
+<tr><th scope="row">After the fix</th><td class="v">768,000 of 768,000 exact</td><td class="src">9 Dec 2026, the same clip, channel and cable.</td></tr>
+</tbody>
+</table>
+<p>The fix went on air on the first unit at 00:45&nbsp;UTC on 9 December 2026, in a restart that carried nothing else. The unit was off air for 3.2 seconds. The second unit has run the corrected code since 15 December 2026.</p>
+<p>The recording is now part of every planned restart on the first unit, once before and once after. There were five more between 10 and 27 December 2026, and all ten recordings were exact.</p>
+</section>
+<section>
+<h2>What we changed besides the line</h2>
+<p>The tests no longer do the sum. They put whole numbers in and expect the same whole numbers out, for all 16,777,216 values. The conversion had been written out twice in the engine; it is now written once, and both places use it.</p>
+</section>
+<aside class="open">
+<h2>What remains open</h2>
+<ul>
+<li><strong>The second unit&rsquo;s own cable.</strong> It runs the corrected code, but we have not recorded its output and compared it. Would settle it: the same recording, made there.</li>
+<li><strong>More than one channel of sound.</strong> The recordings carried sound on one channel of sixteen, and the other fifteen were silent. Would settle it: the same comparison with all sixteen in use.</li>
+<li><strong>Data carried as sound.</strong> The fault that ruled it out is gone. That is not the same as having tried it. Would settle it: a Dolby&nbsp;E file played out, recorded off the cable and decoded.</li>
+<li><strong>Files with more than 24 bits.</strong> A 32-bit file is rounded twice on its way through, and in rare cases could still land one step off. We have not tested one.</li>
+</ul>
+</aside>
+<p class="record">Written on 28 December 2026 from the record: the fault and its fix (RET-168), the review of 8 December 2026, and the recordings of 9 to 27 December 2026.</p>
+
+      </div>
+
+      <footer class="entry-foot">
+        <a href="/archive/">All archive entries</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p>Karhu TV &mdash; Bear Media Services LTD · <a href="mailto:otso@karhu.tv">otso@karhu.tv</a> · <a href="/privacy.html">Privacy</a></p>
+    <p>Bear Media Services LTD, trading as Karhu TV. Registered in England and Wales, company number 11824349. Registered office: Suite 16, Enterprise House, Telford Road, Bicester, Oxon, England, OX26 4LD.</p>
+    <p>Every figure in this archive is dated or marked a floor (&ge;), because a number for a quantity that moves stops being true the moment it moves. Entries are not rewritten after they are published; corrections are dated addenda.</p>
+  </footer>
+</div>
+</body>
+</html>
