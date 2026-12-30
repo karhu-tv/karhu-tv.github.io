@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>A player that grew overnight: a graphics driver’s memory — Karhu TV</title>
+<meta name="description" content="How a slow memory climb in a video player was traced to a graphics driver that keeps a record of every buffer, what we changed so it has nothing to keep, and what a newer driver does.">
+<link rel="canonical" href="https://karhu.tv/archive/driver-memory-2026-12-18/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karhu TV">
+<meta property="og:url" content="https://karhu.tv/archive/driver-memory-2026-12-18/">
+<meta property="og:title" content="A player that grew overnight: a graphics driver’s memory">
+<meta property="og:description" content="How a slow memory climb in a video player was traced to a graphics driver that keeps a record of every buffer, what we changed so it has nothing to keep, and what a newer driver does.">
+<meta property="og:image" content="https://karhu.tv/og-card-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karhu TV — software broadcast playout, measured: a public register of what we don't claim.">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="Archive">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A player that grew overnight: a graphics driver’s memory">
+<meta name="twitter:description" content="How a slow memory climb in a video player was traced to a graphics driver that keeps a record of every buffer, what we changed so it has nothing to keep, and what a newer driver does.">
+<meta name="twitter:image" content="https://karhu.tv/og-card-v1.png">
+
+<meta name="theme-color" content="#0A5C7A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1116" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/archive/archive.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "The player that grew overnight, and the driver that never forgot a buffer",
+ "description": "How a slow memory climb in a video player was traced to a graphics driver that keeps a record of every buffer, what we changed so it has nothing to keep, and what a newer driver does.",
+ "datePublished": "2026-12-19",
+ "inLanguage": "en-GB",
+ "url": "https://karhu.tv/archive/driver-memory-2026-12-18/",
+ "mainEntityOfPage": "https://karhu.tv/archive/driver-memory-2026-12-18/",
+ "image": "https://karhu.tv/og-card-v1.png",
+ "proficiencyLevel": "Expert",
+ "isPartOf": {
+  "@type": "CollectionPage",
+  "name": "Karhu TV archive",
+  "url": "https://karhu.tv/archive/"
+ },
+ "author": {
+  "@type": "Organization",
+  "name": "Karhu TV",
+  "url": "https://karhu.tv/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Karhu TV",
+  "legalName": "Bear Media Services LTD",
+  "url": "https://karhu.tv/"
+ },
+ "temporalCoverage": "2026-12-17/2026-12-30"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the entry</a>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/">
+      <svg class="logo-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".35"/>
+        <path d="M4 22 L9 22 L9 8 L14 8 L14 22 L19 22 L19 15 L26 15"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+        <circle cx="26" cy="15" r="2.4" fill="currentColor"/>
+      </svg>
+      <span class="logo-word">karhu<span>.tv</span></span><span class="visually-hidden"> home</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="/#rytmi">Rytmi</a>
+      <a href="/player.html">Player</a>
+      <a href="/#evidence">Evidence</a>
+      <a href="/as-run.html">As-run</a>
+      <a href="/tools.html">Tools</a>
+      <a href="/hardware.html">Hardware</a>
+      <a href="/archive/" aria-current="true">Archive</a>
+      <a href="/#register">What we don't claim</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article aria-labelledby="entry-title">
+      <header class="entry-head">
+        <p class="eyebrow"><a href="/archive/">Archive</a> · <time datetime="2026-12-19">19 Dec 2026</time></p>
+        <h1 id="entry-title">The player that grew overnight, and the driver that never forgot a buffer</h1>
+        <p class="dek">In December 2026 an overnight test of Karhu Player on one small Windows PC ended with the player holding far more memory than it began with. The cause was in that machine&rsquo;s graphics driver. We changed how we use it, and later found that a newer driver had mended it.</p>
+        <p class="stamp">Written once, on the date above. Corrections are added at the end as dated addenda, and nothing above them is changed silently.</p>
+      </header>
+
+      <div class="entry-body">
+<section id="saw">
+<h2>What we saw</h2>
+<p>Before we release Karhu Player we leave it running: the same 2160p60 film, round and round for eight hours, on several machines. Overnight on 17 December 2026 one of them, a small Windows PC with Intel graphics, came back with the player holding 1,694&nbsp;MB of memory. It had started the night at 1,206. The climb was a straight line, about 62&nbsp;MB an hour. The same film on a Linux machine with an NVIDIA card ended where it began.</p>
+<p>Nothing on the screen gave it away. The picture was right and the sound was right. At that rate a week would have taken it past ten gigabytes.</p>
+</section>
+<section id="looking">
+<h2>Looking for it</h2>
+<p>We divided the climb by the pictures shown: about 300 bytes each. That is too little to be pictures, and too regular to be an accident. Then we changed one thing at a time.</p>
+<ul>
+<li>Older builds climbed the same, back to the oldest we ran again. So it was nothing we had just added, which had been our first guess.</li>
+<li>Decoding in software climbed the same as decoding on the graphics chip. Full screen and in a window, the same.</li>
+<li>A 30-picture film climbed half as fast as a 60.</li>
+<li>Through Vulkan, the other way a Windows program can draw, nothing climbed.</li>
+</ul>
+<p>So it went with each picture shown, and only through Direct3D&nbsp;12. The usual tools for tracing memory gave us nothing on that machine&rsquo;s preview version of Windows. What worked was blunt: read the running player&rsquo;s own memory twice, some minutes apart, and count which values it holds more of the second time. One kind of record stood out, 96 bytes long, three more of them for every picture shown. Each still held the address of a graphics buffer that had been given back long before.</p>
+</section>
+<section id="found">
+<h2>What we found</h2>
+<p>We wrote a small program with none of our code in it, only bare Direct3D&nbsp;12 calls: make a buffer, release it, again and again. It left about 100 bytes behind each time. Drawing, copying, submitting work and presenting pictures left nothing.</p>
+<p>The records are kept by the graphics driver on that machine: Intel&rsquo;s 31.0.101.3417, dated September 2022. It keeps a note of each buffer a program makes, and goes on keeping it after the buffer is released. Most programs would never notice. They make their buffers once.</p>
+<p>The player did not. The graphics library it is built on, wgpu, makes a fresh buffer for each thing a program sends to the graphics chip, and on Direct3D&nbsp;12 another for each set of pictures it binds for drawing. For us that came to three a picture: 180 a second, for as long as the film runs. Releasing them promptly is correct, and on most drivers costs nothing.</p>
+<p>We then wrote the same test with wgpu itself and none of our own code. Sending 256 bytes to the graphics chip left about 100 bytes behind each time, and so did one kind of binding. Through Vulkan, on the same machine, neither left anything.</p>
+<p>We were not the first to see it. In August 2024 somebody <a href="https://github.com/gfx-rs/wgpu/issues/6143">reported to wgpu&rsquo;s makers</a> that memory grew on Direct3D&nbsp;12 with Intel graphics, on one driver and not on an older one. The report was closed in January 2025, with a request for a new one if it came back.</p>
+</section>
+<section id="mended">
+<h2>What we changed</h2>
+<p>The player now keeps those buffers when it is done with them and hands the same ones out again. It carries its own copy of that one part of the library to do it, with our changes written down beside it.</p>
+<table>
+<thead><tr><th>build</th><th>driver records left for each picture</th><th>memory over time</th></tr></thead>
+<tbody>
+<tr><td>before</td><td>3</td><td>1,206 to 1,694&nbsp;MB in eight hours</td></tr>
+<tr><td>first try</td><td>1</td><td>still climbing, at less than half the rate</td></tr>
+<tr><td>second try</td><td>0</td><td>1,246.4&nbsp;MB at seven minutes, 1,246.9 at twenty-five</td></tr>
+<tr><td>the build we kept</td><td>not counted again</td><td>1,205&nbsp;MB in the second hour, 1,218 in the eighth; 11 of those 13 in one step, three hours in</td></tr>
+</tbody>
+</table>
+<p>The first try is in the table because we believed it. It stopped two of the three buffers, and we had signed and packaged it before we measured it on the machine that had the fault.</p>
+</section>
+<section id="newer">
+<h2>A newer driver</h2>
+<p>When we first wrote this we had not tried one. On 29 December 2026 we put Intel&rsquo;s 32.0.101.7088, of June 2026, on the same machine and ran the same tests.</p>
+<table>
+<thead><tr><th>on that machine</th><th>driver of September 2022</th><th>driver of June 2026</th></tr></thead>
+<tbody>
+<tr><td>our small program: left behind for each buffer</td><td>about 100 bytes</td><td>nothing</td></tr>
+<tr><td>the last player without our change</td><td>about 62&nbsp;MB an hour</td><td>1,220&nbsp;MB at eleven minutes, 1,221 at fifty-eight</td></tr>
+<tr><td>the player as we now mean to release it, eight hours of a 2160p60 film</td><td>about 0.3&nbsp;MB an hour</td><td>about 0.1&nbsp;MB an hour</td></tr>
+</tbody>
+</table>
+<p>So somewhere between the two Intel mended it. If a program of yours grows like this on Intel graphics, update the driver first. We keep our own change all the same: the older driver is what that machine came with, and we cannot choose what is on yours.</p>
+</section>
+<section id="means">
+<h2>What we take from it</h2>
+<p>A leak this slow does not show in an hour, and it does not show on most machines. It took eight hours, on the one machine with that driver, and somebody reading the number afterwards. That is why every build we mean to release runs through a night first, on more than one make of graphics.</p>
+<p>And releasing a thing is not the same as its being gone. Our code gave every buffer back. The program as a whole still grew.</p>
+</section>
+<aside class="open">
+<h2>What remains open</h2>
+<ul>
+<li><strong>Other programs.</strong> Anything that makes and releases many Direct3D&nbsp;12 buffers should grow the same way on that driver. We have tested our player and our small program, nothing else.</li>
+<li><strong>Longer than a night.</strong> Eight hours is the longest we have run the mended build.</li>
+</ul>
+</aside>
+<p class="record">Written on 19 December 2026 from the record of 17 to 19 December 2026; the newer driver added on 29 December 2026, the day it was tried, and a night on it the day after. Karhu Player is not released yet; the builds named here were our own.</p>
+      </div>
+
+      <footer class="entry-foot">
+        <a href="/archive/">All archive entries</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p>Karhu TV &mdash; Bear Media Services LTD · <a href="mailto:otso@karhu.tv">otso@karhu.tv</a> · <a href="/privacy.html">Privacy</a></p>
+    <p>Bear Media Services LTD, trading as Karhu TV. Registered in England and Wales, company number 11824349. Registered office: Suite 16, Enterprise House, Telford Road, Bicester, Oxon, England, OX26 4LD.</p>
+    <p>Every figure in this archive is dated or marked a floor (&ge;), because a number for a quantity that moves stops being true the moment it moves. Entries are not rewritten after they are published; corrections are dated addenda.</p>
+  </footer>
+</div>
+</body>
+</html>
