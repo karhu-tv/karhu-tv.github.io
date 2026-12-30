@@ -295,7 +295,7 @@
     font-size: .9375rem; color: var(--ink-soft); max-width: 70ch;
   }
   @media (min-width: 62rem) { .reg-item { display: grid; grid-template-columns: 15rem 1fr; gap: .5rem 2rem; }
-    .reg-item h3 { grid-row: span 2; } }
+    .reg-item h3 { grid-row: span 2; } .reg-item > :not(h3) { grid-column: 2; } }
 
   .tools { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
   @media (min-width: 48rem) { .tools { grid-template-columns: repeat(2, 1fr); } }
@@ -417,7 +417,7 @@
           leap seconds — and measures the card's drift continuously rather than assuming it away.
           Rytmi's timing authority is Syke's, and Syke's is TAI. Every schedule item airs against
           an absolute instant, not an offset from whenever the process happened to start &mdash;
-          with eight known exceptions, each in the register below:
+          with ten known exceptions, each in the register below:
         </p>
         <ul class="exceptions">
           <li>
@@ -477,6 +477,16 @@
             engine the second unit has run since 15 Dec 2026 has the fault, by the same reading, and not
             the change; that unit&rsquo;s schedule holds no fixed-time item.
           </li>
+          <li>
+            <strong>A slow read of the next item&rsquo;s file held up the item on air</strong>, and what
+            followed was late by as much: found without a card on 18 Dec 2026, on a disk slowed on purpose.
+            Fixed on the first unit since 28 Dec 2026, not on the second.
+          </li>
+          <li>
+            <strong>An item that starts part-way into its file and gives no length was given the whole
+            file&rsquo;s</strong>, so emergency material followed it and the next items were late. Fixed on
+            the first unit since 28 Dec 2026, not on the second; no item on either unit is written so.
+          </li>
         </ul>
         <p>
           <strong>Which is why, by design, losing house sync would not cost you your time base.</strong>
@@ -495,9 +505,7 @@
           been genlocked. Through the 339-hour soak that ended on 20 August 2026 the card reported no
           late and, after start-up, no dropped frames of its own; the engine's own late-frame count is
           carried in the panel above while a soak is running, and explained in the table below when it
-          is not zero. We first put the design to the test on 27 Sep 2026, as far as our own
-          instruments reach; the register below has what that showed, what locking cost here, and what
-          it did not cover.
+          is not zero. We first put the design to the test on 27 Sep 2026, as far as our own instruments reach; the register below has what that showed, what locking cost here, and what it did not cover. On 29 Dec 2026 we found a cost we had missed: an output that takes a reference while it is on air is left with its sound early against its picture until the engine is restarted. Losing the reference does no such thing. A fix is built and, as of that day, is on neither unit.
         </p>
       </div>
       <div style="display:flex;flex-direction:column;gap:1rem">
@@ -518,7 +526,7 @@
           <strong>And it is software, not an appliance.</strong> The machines behind the on-air
           figures on this page are two built around stock Intel desktop processors, each with a
           DeckLink card any broadcast dealer stocks; the figures we mark as measured without a card
-          come from our development laptops, stock parts too. Their motherboards, memory and drives are
+          come from our development laptops, stock parts too, and, where a row says our bench&rsquo;s cable, from <a href="/hardware.html">a third small PC</a> that is not on air. Their motherboards, memory and drives are
           standard retail parts too, <a href="/hardware.html">listed part by part</a> with the
           software versions each machine runs. The nanoseconds come from measurement, not from custom silicon —
           the engine treats every clock in the box as something to verify rather than trust,
@@ -541,7 +549,7 @@
           hours, 5 Nov&ndash;15 Dec 2026, until we stopped it to put a newer engine on &mdash; in each,
           every output playing the same mixed-source schedule at one output rate and the engine counting
           no late frame, though its alarm for a decoder falling behind stood on two of the four outputs
-          for most of the 433 hours, and which alarms stood over the 974 has not been read.
+          for most of the 433 hours. Over the 974 the engine&rsquo;s fault alarm tripped on none of the four, read 26 Dec 2026; one alarm of the machine&rsquo;s, for part of the engine&rsquo;s memory in swap, stood when read on 14 Dec 2026.
         </p>
         <p class="note">
           Two limits, each in the register below: a 220&nbsp;ms stall on 14 Sep 2026 cost three outputs
@@ -849,10 +857,10 @@
         <div class="reg-item">
           <h3>Holdover through a reference <em>failure</em></h3>
           <p class="reg-why"><strong>First locked on 27 Sep 2026, and the reference pulled the same day.</strong> Until then the card's genlock state had read <span class="inline-code">unlocked</span> in every one of 78,132 samples on the first unit since it began publishing on 2 Aug 2026.
-            Set to 1080i50, a Blackmagic Mini Converter Sync Generator was detected by the cards in both our units, the first and a second, and in 4.5 minutes of watching neither locked to it. Set to 720p50, both locked to it from 13:59&nbsp;UTC &mdash; five running outputs between them, every one at 1080p50. Whether an output running 1080i50 locks to a 1080i50 reference is untested. Two cards whose crystals free-run more than 4&nbsp;ppm apart then agreed to within 0.038&nbsp;ppm (medians over 3.57&nbsp;h).
+            Set to 1080i50, a Blackmagic Mini Converter Sync Generator was detected by the cards in both our units, the first and a second, and in 4.5 minutes of watching neither locked to it. Set to 720p50, both locked to it from 13:59&nbsp;UTC &mdash; five running outputs between them, every one at 1080p50. On 29 Dec 2026 the first unit, playing 1080p50 beside 1080i50 from one card, was given the generator set four ways: at 720p50 its 1080p50 output locked and its 1080i50 output did not; at 1080p25 and at 1080i50 it was the other way round; at PAL black both locked. Two cards whose crystals free-run more than 4&nbsp;ppm apart then agreed to within 0.038&nbsp;ppm (medians over 3.57&nbsp;h).
             <strong>Locking to this generator had a cost, and we publish it.</strong> Syke keeps to TAI; a locked card keeps to its reference; and this generator ran about 11.8&nbsp;ppm slow against TAI, further out than either card's own crystal. That is measured the same way as the crystal figure in the evidence table and carries the same caveats; Blackmagic publishes no accuracy figure for the generator to set it against (checked 16 Sep 2026). The difference arrives as surplus frames, so the engine discarded one about every 29 minutes while locked (median interval, both units) against 28.2 predicted from that drift &mdash; nearly four times as often as the first unit shed them free-running, where the median interval was 110 minutes over 9&ndash;14 Sep 2026. That cadence belongs to this generator; another reference would give another. While locked, neither the engine nor the card counted a late frame.
             <strong>Then we pulled it.</strong> At about 17:44&nbsp;UTC we cut the generator's power with every channel on both units running. Both units read <span class="inline-code">unlocked</span> at the next once-a-minute sample; the engine counted no late frames, and its worst clock tick of the run did not change; each card was back at its own crystal's rate within the first full minute; the second unit's intervals between discards went back to a median of 47 minutes across its four outputs that evening, against 46 predicted for its crystal; and the loss paged the operator's phone from both units &mdash; the first time that alarm had had anything to fire on.
-            <strong>All of that is our own instruments.</strong> What the SDI output did across either edge is not measured. Acquiring the reference stepped every output's hardware clock, as the card reports it, by more than a frame against TAI, while the engine's clock was undisturbed and our late, discard and dropped-frame counters did not move &mdash; so none of our instruments can tell you whether a viewer would have seen it. Losing the reference showed no such step. And it was one loss, once: enough to say what happened that afternoon, not to promise it every time. The genlock-source setting in our configuration is still read by nothing, as of 27 Sep 2026: the cards locked without any instruction from our software.</p>
+            <strong>All of that is our own instruments.</strong> What the SDI output did across either edge is not measured. Acquiring the reference stepped every output's hardware clock, as the card reports it, by more than a frame against TAI, while the engine's clock was undisturbed and our late, discard and dropped-frame counters did not move &mdash; so none of our instruments could tell you whether a viewer would have seen it. On 29 Dec 2026 we found one thing that step does: it leaves the output&rsquo;s sound early against its picture until the engine is restarted (the sound row below). What the picture does at that moment is still not recorded. Losing the reference showed no such step on 27 Sep, nor when we switched the generator off on 29 Dec 2026. That is two losses: enough to say what happened on those afternoons, not to promise it every time. The genlock-source setting in our configuration is still read by nothing, as of 27 Sep 2026: the cards locked without any instruction from our software.</p>
           <p class="reg-earn"><span>Would earn it:</span> part of this is earned &mdash; lock observed, then the reference pulled on running channels and the edge watched by our own instruments, 27 Sep 2026. What remains is the wire: the same capture rig on the SDI output while a reference is gained and lost &mdash; and more than one loss.</p>
         </div>
 
@@ -866,8 +874,7 @@
             defect was in the software that ran the 339-hour run above; what it did to that run&rsquo;s
             audio was not measured, and that run&rsquo;s frame and junction figures are video figures.
             Fixed on both units on 16 Sep 2026. Over two runs of the fixed build on the second unit
-            totalling 256 hours, 16&ndash;27 Sep 2026, the card refused none of the engine&rsquo;s audio on
-            any of its four channels, by the engine&rsquo;s own count.</p>
+            totalling 256 hours, 16&ndash;27 Sep 2026, the card refused none of the engine&rsquo;s audio on any of its four channels, by the engine&rsquo;s own count. From 22 to 24 Dec 2026 our bench&rsquo;s cable showed two more faults at a clip change. A clip whose listed sound never states its rate aired silent, and the clip after it lost as much sound as the silent one was long. A clip whose sound is not at 48&nbsp;kHz cost the clips after it a share of its length, at 96&nbsp;kHz all of it. Since 28 Dec 2026 the first unit&rsquo;s engine sends silence for the first and converts the second to 48&nbsp;kHz as it airs; the second unit&rsquo;s engine does neither. Every file with sound on either unit was at 48&nbsp;kHz when read on 22 Dec 2026.</p>
           <p class="reg-earn"><span>Would earn it:</span> the output&rsquo;s audio recorded across every
             junction of a full pass and compared with the source, rather than a counter that stayed at
             zero. The counters that found this one lit up within three minutes of first being switched
@@ -876,8 +883,8 @@
 
         <div class="reg-item">
           <h3>Sound in step with its picture</h3>
-          <p class="reg-why">Four faults of ours have put sound out of step with its picture, and only the
-            fourth has been measured on the wire, though not on a unit. At the decoder&rsquo;s output, read without a card on
+          <p class="reg-why">Faults of ours have put sound out of step with its picture; this row said four until 29 Dec 2026. <strong>One stands on the first unit&rsquo;s outputs as of that day.</strong> When an output that is on air takes a reference, the card holds its picture while it moves to the reference and does not hold its sound, so the sound is early from then on, by a little more with each reference taken. That afternoon, with the sync generator on the first unit, its 1080i50 output took three references and read 162.5&nbsp;ms early, on a cable from that output to one of the card&rsquo;s own inputs; the day before, with none taken since the engine&rsquo;s start, it read 0.8&nbsp;ms late. Its 1080p50 output took two and stands about 51&nbsp;ms early, by the card&rsquo;s own count of the sound it holds, not read on a cable. EBU R37 lets sound lead its picture by at most 40&nbsp;ms. No alarm fired. Both stay so until that engine is next restarted. The second unit&rsquo;s engine has the same fault and has had no reference since 27 Sep 2026; its sound was not measured that day. The fix, built on 29 Dec 2026 and shown on our bench&rsquo;s cable, reads the sound against its picture once a second and puts it back; it is on neither unit.</p>
+          <p class="reg-why">The first four. At the decoder&rsquo;s output, read without a card on
             4 Oct 2026, a clip&rsquo;s sound ran one frame behind its picture (20&nbsp;ms at 50p, 40&nbsp;ms at
             25p) and its first frame was silent; the first unit has carried a fix since 9 Oct 2026. A frame
             the engine discards to absorb the card&rsquo;s drift, on 25p or 29.97 material on a 50p channel,
@@ -894,14 +901,10 @@
             on 17 Nov 2026, with the first unit&rsquo;s own engine on a development laptop&rsquo;s card, its output
             cabled back into its input, in the first unit&rsquo;s two formats: at 1080p50 the sound was
             80&nbsp;ms early at one start in four and 2.4&ndash;2.7&nbsp;ms late at the other three; at 1080i50 it
-            was 77.0&ndash;77.6 or 160&nbsp;ms early at every start. EBU R37 lets sound lead its picture by at most
-            40&nbsp;ms. The first unit has carried a fix since 18 Nov 2026; its own outputs have not
-            been measured on the wire. The second unit has run all four fixes since 15 Dec 2026, and its
-            outputs have not been measured on the wire either. Every other figure here is the
-            engine&rsquo;s or the card&rsquo;s own.</p>
-          <p class="reg-earn"><span>Would earn it:</span> the output&rsquo;s sound measured against its
-            picture on the SDI output, at a clip&rsquo;s start, across a discard and at a start part-way
-            through a group of pictures.</p>
+            was 77.0&ndash;77.6 or 160&nbsp;ms early at every start. The first unit has carried a fix since 18 Nov 2026, and the 0.8&nbsp;ms above is what one of its outputs read with it. The second unit has run all four fixes since 15 Dec 2026, and its outputs have not been measured on the wire. </p>
+          <p class="reg-why">From 11 to 24 Dec 2026 we found more in how the engine reads particular files, on our bench and none of them seen on a unit. A recorded transport stream aired its sound up to 0.9&nbsp;s late from its start. A second missing from a file&rsquo;s sound was closed up, so the rest of the item&rsquo;s sound aired a second early; a second of pictures missing put the sound a second late. A file whose sound is written half a second or so ahead of its pictures aired it 0.3 to 0.46&nbsp;s early. A transport stream whose first sound comes seven seconds or more into the file aired silent. The first unit has carried fixes for all of these since 28 Dec 2026, and the second unit has none of them. Neither unit plays a transport stream.</p>
+          <p class="reg-why">One more is open: when the engine gives up a frame after waiting 200&nbsp;ms for the card, a 25-frame source on a 50p channel is left with its sound 20&nbsp;ms early or late until the engine is restarted. We saw it once, on the bench, on 29 Dec 2026; that wait has never run out on the first unit, read that day. A fix is built and is on neither unit.</p>
+          <p class="reg-earn"><span>Would earn it:</span> the output&rsquo;s sound measured against its picture on both units&rsquo; SDI outputs, at a clip&rsquo;s start, across a discard, at a start part-way through a group of pictures, and as a reference is taken with the fix on.</p>
         </div>
 
         <div class="reg-item">
@@ -929,13 +932,11 @@
             thread it crashed in. All four of its channels were off air for at least 16&nbsp;seconds until the service
             manager restarted it, and it paged us only that its alarms had cleared; since 18:27&nbsp;UTC
             that day a crash on the second unit pages us too. Since 15:34&nbsp;UTC on 15 Dec 2026 its
-            engine keeps the two apart as the first unit&rsquo;s does, the way past the guard covered
-            too; as of 16 Dec 2026 that is too short a time to say it holds there.
+            engine keeps the two apart as the first unit&rsquo;s does, the way past the guard covered too. From then to 28 Dec 2026 it played about 300 hours in three runs with no crash and no failed fetch in its log: the first ended with a loss of mains power on 17 Dec, the second when we switched both units off for a night on 23 Dec, the third when we stopped it for a newer kernel. That is past the week we gave the first unit.
             Separately, the first unit&rsquo;s engine crashed four times at a planned stop, after its output had
             ended, inside the SDI card&rsquo;s library (1 Aug&ndash;3 Nov 2026); its as-run log came through each.
             Since 6 Nov 2026 that engine waits for its card threads before it exits, and each of its twelve
-            planned stops from then to 20 Nov 2026 was clean. The second unit has run the same change
-            since 15 Dec 2026.</p>
+            planned stops from then to 20 Nov 2026 was clean. The second unit has run the same change since 15 Dec 2026, and its one planned stop since, on 28 Dec 2026, was clean. On 19 Dec 2026, feeding the engine damaged files on purpose, we found one kind that ends it: a file whose header states an impossible picture or sound rate makes the engine ask for memory until there is none. Off air, held to 6&nbsp;GB, it was killed within three seconds of opening the file; on a unit every channel would stop. Since 28 Dec 2026 the first unit&rsquo;s engine refuses such rates; the second unit&rsquo;s does not. It has not happened on a unit.</p>
           <p class="reg-earn"><span>Would earn it:</span> the same fixes shown to hold on the second
           unit, and the 90 days of uptime the row below asks for.</p>
         </div>
@@ -1003,9 +1004,7 @@
               region twice per loop, as it did on the first unit through the 339-hour run of August
               2026, and that log cannot show it. Since 3 Oct 2026 the first unit&rsquo;s log, and since
               15 Dec 2026 the second&rsquo;s, records each airing of a schedule item, so a second play
-              is a second airing, and withdraws the entry
-              of a discarded frame whose picture does not air; that every discard is accounted for is
-              not established. <strong>The chain proves its records are the ones written, in the order
+              is a second airing, and withdraws the entry of a discarded frame whose picture does not air; that every discard is accounted for is not established. Until 28 Dec 2026 on the first unit, and still on the second, a file that breaks off before the length it states is recorded as having played complete, though its record counts the frames that did air (found without a card on 18 Dec 2026); the first unit&rsquo;s engine now records such an airing as failed. <strong>The chain proves its records are the ones written, in the order
               written; it does not prove they were true, or that nobody rewrote them all</strong>
               &mdash; and we would rather tell you which is which than let the first imply the
               rest.</p>
@@ -1021,7 +1020,7 @@
           <h3>Every item airs on its instant</h3>
           <div class="reg-why">
             <p>The design is that every schedule item airs against an absolute TAI instant, not an
-              offset from whenever the engine started. We know of eight exceptions, in the order found:</p>
+              offset from whenever the engine started. We know of ten exceptions, in the order found:</p>
             <ul class="exceptions">
               <li>
                 <strong>A looping region aired its first item twice per loop</strong>, and displaced
@@ -1120,6 +1119,22 @@
                 the first unit&rsquo;s had, by the same reading, and not the change; that unit&rsquo;s
                 schedule holds no fixed-time item.
               </li>
+              <li>
+                <strong>A slow read of the next item&rsquo;s file held up the item on air</strong> (RET-177,
+                found without a card on 18 Dec 2026). The next item was opened on the thread that decodes the
+                one on air, so on a slow disk or share the picture on air stood still and what followed was
+                late by as much: 3 to 21 frames in tests with each read of the next file slowed down, none
+                from the machine&rsquo;s own disk. Since 28 Dec 2026 the first unit&rsquo;s engine opens it on
+                a thread of its own; the second unit&rsquo;s does not. We do not know of it on a unit.
+              </li>
+              <li>
+                <strong>An item that starts part-way into its file and gives no length was given the whole
+                file&rsquo;s length</strong> (RET-180, found without a card on 19 Dec 2026), so emergency
+                material aired for as long as the start point was into the file, and every item after it was
+                that much late, to the next fixed-time item: 5.26&nbsp;s on our bench&rsquo;s cable. Fixed on the
+                first unit since 28 Dec 2026, not on the second. Every item in both units&rsquo; playlists gives
+                its own length, read 19 Dec 2026.
+              </li>
             </ul>
           </div>
           <p class="reg-earn"><span>Would earn it:</span> every one of these fixes on both units, each
@@ -1166,7 +1181,7 @@
             made on purpose of 0.2 and 0.5&nbsp;s then left at most one frame late, the fix&rsquo;s own, and
             none after it, where the version before showed 25 to 50 frames a second late for good. The fix
             has run on the first unit since 22 Nov 2026. No stall had come for it to catch there when we last
-            read its log for one, on 11 Dec 2026, so it has not been seen working on a unit. Our bench has since
+            read its log for one, in the 24 hours after each of its restarts of 27 and 28 Dec 2026, so it has not been seen working on a unit. Our bench has since
             found two limits in the fix as the first unit first ran it. It did not follow a stall longer than
             30&nbsp;seconds: after a 35&nbsp;s stall on 24 Nov 2026, a build with the same limit aired every
             frame late for good, as before the fix. And a stall of the whole engine of about half a second or
@@ -1189,7 +1204,7 @@
             the engine bound one output rate per box; from then the first unit&rsquo;s engine runs rates
             that divide one another from one tick, as the second unit&rsquo;s can since 15 Dec 2026,
             though its four outputs all run at one. As of
-            27 Sep 2026 no 1001-family (NTSC) frame had been on the wire from it. This row is about one specific edge, so
+            29 Dec 2026 no 1001-family (NTSC) frame has been on a unit&rsquo;s output; on 26 and 27 Dec 2026 the first unit&rsquo;s engine ran 59.94 beside 29.97 on our bench&rsquo;s card for nineteen hours, one of the two outputs read back off a cable, with no picture unreadable or out of order in 5,473 items, two of them a frame short where the log declares a correction for the card&rsquo;s clock. This row is about one specific edge, so
             here is the whole map rather than a caveat that sounds bigger than it is.</p>
           <div class="matrix" role="table" aria-label="Frame-rate combinations by sync mode">
             <div class="mx-row mx-head" role="row">
@@ -1199,18 +1214,18 @@
             </div>
             <div class="mx-row" role="row">
               <span role="rowheader">Genlocked to house reference</span>
-              <span class="maybe" role="cell">Built (the free-running cell below); not tried under a reference, which we switched off on 27 Sep 2026, before it was built. Lock itself observed 27 Sep 2026, every output at one rate; see below.</span>
+              <span class="maybe" role="cell">Built (the free-running cell below), and tried under a reference once: on 29 Dec 2026 the first unit&rsquo;s 1080p50 and 1080i50 outputs both locked to PAL black and ran so for half an hour, with no late frame. Each lock moved that output&rsquo;s sound (the sound row above). 59.94 + 29.97 has not been tried under one.</span>
               <span class="maybe" role="cell">Not tested. One REF&nbsp;IN serves all four sub-devices, so we expect one family per card &mdash; an inference, not a measurement.</span>
             </div>
             <div class="mx-row" role="row">
               <span role="rowheader">Free-running on internal sync</span>
-              <span class="maybe" role="cell">Built &mdash; one tick, decimated per channel, on the first unit since 5 Oct 2026, and on air there since 20:17&nbsp;UTC on 6 Oct 2026, through restarts and a change of card on 29 Oct 2026: 1080p50 beside 1080i50 on one card. 59.94 + 29.97 is built the same way and has not aired. The tests we wrote down for it on the wire have not run.</span>
+              <span class="maybe" role="cell">Built &mdash; one tick, decimated per channel, on the first unit since 5 Oct 2026, and on air there since 20:17&nbsp;UTC on 6 Oct 2026, through restarts and a change of card on 29 Oct 2026: 1080p50 beside 1080i50 on one card. 59.94 + 29.97 is built the same way; it has run on our bench (above) and has not aired on a unit. The tests we wrote down for it on the wire have not run.</span>
               <span class="maybe" role="cell">Not barred by the hardware &mdash; barred by us. See below.</span>
             </div>
           </div>
           <p class="reg-why">The genlocked cross-family cell is an inference, not a measurement: one reference input
             feeds the whole card, and whether two of its outputs can lock in different families has
-            not been tried. A house reference has now been on this bench &mdash; on 27 Sep 2026 every running output on both units locked to one, as the holdover row above sets out &mdash; but all of them at one rate, 1080p50, since the engine then bound one output rate per box; two rates from one tick under a reference have not been tried. Until 8 Oct 2026 this row said the same-family cells were not built and that the engine binds one output rate per box; the first unit had run them since 5 Oct. The
+            not been tried. A house reference has now been on this bench &mdash; on 27 Sep 2026 every running output on both units locked to one, as the holdover row above sets out &mdash; but all of them at one rate, 1080p50, since the engine then bound one output rate per box. Two rates from one tick were tried under a reference on 29 Dec 2026, on the first unit alone (the cell above). Until 8 Oct 2026 this row said the same-family cells were not built and that the engine binds one output rate per box; the first unit had run them since 5 Oct. The
             free-running cell is <strong>our</strong> limit, not the card's: below the master clock
             the pipeline is already per-channel, and two Duo 2 cards have each accepted 50 and
             59.94 on two outputs at once (14 and 17 Sep 2026), one of them completing frames at both
@@ -1745,7 +1760,7 @@
   }
 
   const RUN_RECORD_H = 974.858;
-  const RUN_SINCE = '2026-12-15T15:34:53Z';
+  const RUN_SINCE = '2026-12-28T11:37:23Z';
   const runCells = { v: document.getElementById('run-v'), src: document.getElementById('run-src') };
   const runStatic = { v: runCells.v && runCells.v.innerHTML, src: runCells.src && runCells.src.innerHTML };
   const utc = (iso) => iso.replace('T', ' ').replace(/:\d\dZ$/, ' UTC');

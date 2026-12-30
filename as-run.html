@@ -422,6 +422,14 @@
           airing that ran across midnight was held to its
           frame records only up to midnight, so what it wrote after midnight was not checked; since 5 Nov 2026 it is held
           across midnight as one airing, and counted once.</p>
+        <p>One such false account we know of. A source file that breaks off before the length it
+          states, such as a copy that stopped, was recorded as having played <em>complete</em>; the
+          frames that did air were counted truly, and checking passed. We found it on 18 Dec 2026,
+          without a card. Since 28 Dec 2026 the first unit records such an airing as
+          <em>failed</em> where the file ends more than a second short of what it states. It cannot
+          tell this where a file states no length: a transport stream, an AVI, a WMV or a
+          fragmented MP4 with no index. The second unit, as of 29 Dec 2026, still records it as
+          complete. We do not know of it on either unit.</p>
         <p>A frame is recorded as the engine hands it on towards the card, and the engine can then
           discard it to absorb the card&rsquo;s clock drift. In the first version of the log the
           record stays, so the log says that frame played when it never reached the card: up to one
@@ -523,7 +531,9 @@
           identical apart from the two code values SDI reserves, and on 10 Nov 2026 the subtitles a
           test pattern of our own carries came back, all nine, in order. On 24 Nov 2026 we timed cuts
           there: each of five arrived about 400&nbsp;ms after the instant the engine stamped it with,
-          the instant its record carries. That is the same card reading itself, and nothing from
+          the instant its record carries. On 29 Dec 2026 that output&rsquo;s sound read 162.5&nbsp;ms early
+          against its picture, after a reference had been connected while it played (the sound row on
+          the <a href="/">home page</a>), and the log says nothing of it. That is the same card reading itself, and nothing from
           it enters the log.</p>
       </li>
     </ol>

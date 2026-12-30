@@ -249,7 +249,10 @@
   <p class="page-body">
     <strong>It is not released: there is no download and no date.</strong> This page says what it
     does today, what it plays, what we have measured, and what we do not claim, so that when it is
-    released it can be checked against what was said here. Everything on this page is as of
+    released it can be checked against what was said here. The build tested for release runs on
+    Windows&nbsp;11 (Windows&nbsp;10 is not supported) and on Linux desktops with Vulkan, glibc 2.39 or later and
+    OpenSSL&nbsp;3, such as Ubuntu 24.04; it does not start on Ubuntu 22.04 or Debian&nbsp;12 (as of
+    19 Dec 2026). Everything on this page is as of
     16 Nov 2026 unless it carries another date.
   </p>
 </div>
@@ -317,8 +320,7 @@
       live, or a plain http or https file as it downloads, opened from the command line or from a field in the
       window.</li>
     <li><strong>Hardware decoding</strong> where the graphics hardware offers it: D3D11VA on Windows, VA-API on
-      Linux, and on Linux NVIDIA&rsquo;s NVDEC, first when the window is on an NVIDIA card and wherever no VA-API
-      driver opens, built on 10 Nov 2026 and run on an NVIDIA graphics card since 14 Nov 2026. Software decoding where it does not, and by choice: a hardware decoder reports far
+      Linux, and on Linux NVIDIA&rsquo;s NVDEC, run on an NVIDIA graphics card since 14 Nov 2026 and since 7 Dec 2026 the first choice on one under NVIDIA&rsquo;s own driver. A graphics decoder that stops answering for five seconds is passed over, and the player says so. Software decoding where it does not, and by choice: a hardware decoder reports far
       less damage than a software one, so for checking a file for damage the player can be kept off the
       graphics hardware. Most hardware-decoded frames are drawn without being copied back to the processor: on
       Linux with Intel graphics, and on Windows since 26 Oct 2026, where each frame is copied once within the
@@ -339,7 +341,7 @@
 <section class="hw-section" id="plays" aria-labelledby="plays-title">
   <div class="sec-head">
     <h2 class="sec-title" id="plays-title">What it plays</h2>
-    <p>As of 16 Nov 2026. Every codec below is compiled into our build and checked to be there;
+    <p>As of 16 Nov 2026. Every codec below is compiled into our build and checked to be there, except AAC, which since 21 Dec 2026 is decoded by the computer&rsquo;s own decoder: Windows&rsquo;s, or on Linux the system&rsquo;s FFmpeg library, run as a program apart. Where the system has none (Ubuntu installed without its extra media formats, or a Windows N edition without Microsoft&rsquo;s Media Feature Pack) an AAC file plays its picture silent, and the player says what to install.
       H.264, VP9, AV1, MPEG-2, ProRes, DNxHD and DNxHR, v210, MPEG-4 Part&nbsp;2, VP8, AAC, Opus and PCM are
       also played by tests of ours, and since 6 and 9 Nov 2026 MP2, AC-3, DTS&rsquo;s core, TrueHD and
       SMPTE&nbsp;302M.</p>
@@ -362,7 +364,7 @@
             14 Nov 2026 (ProRes&nbsp;4444 and 4444&nbsp;XQ, DNxHR&nbsp;444, H.264 and VP9 at 4:4:4, FFV1 among them; an
             alpha channel is not shown); drawn as it is coded, each line with its own colour</td></tr>
         <tr><th scope="row">Audio</th>
-          <td>AAC, MP3, MP2, AC-3 (as mastered, with no dynamic range compression), FLAC, Opus and Vorbis; PCM in
+          <td>AAC (by the computer&rsquo;s own decoder, above), MP3, MP2, AC-3 (as mastered, with no dynamic range compression), FLAC, Opus and Vorbis; PCM in
             every common form, and SMPTE&nbsp;302M; DTS&rsquo;s core (a DTS-HD Master Audio track plays its core, a
             DTS Express track does not decode); Dolby TrueHD. In a file with a picture, an audio file&rsquo;s cover
             art included. Not decoded: E-AC-3 (Dolby Digital Plus). Dolby&nbsp;E, and anything else carried in a PCM
@@ -378,8 +380,7 @@
   </div>
   <p class="after-table">Its media libraries are FFmpeg&rsquo;s, built by us from FFmpeg&rsquo;s own
     source under the GNU Lesser General Public License (LGPL) version&nbsp;2.1, with nothing
-    licensed under the GPL inside them. Since 16 Nov 2026 our Linux build changes some of FFmpeg&rsquo;s files,
-    one change so that NVIDIA&rsquo;s decoder hands back a picture of an odd size as it was decoded. Their source,
+    licensed under the GPL inside them. Since 16 Nov 2026 our Linux build changes some of FFmpeg&rsquo;s files, and since December 2026 our Windows build does too: on both, a secure connection&rsquo;s certificate is checked by default, and AAC is handed to the computer&rsquo;s own decoder; on Linux, among others, NVIDIA&rsquo;s decoder hands back a picture of an odd size as it was decoded. Their source,
     with each of our changes, and the script that built them will be published beside each download. Why we build them ourselves is in the archive:
     <a href="/archive/lgpl-ffmpeg-build-2026-10-25/">why we build our own FFmpeg</a>. On Linux the download also
     carries libva, the runtime of VA-API, built by us from Intel&rsquo;s release, under the MIT licence.</p>
@@ -440,19 +441,16 @@
         <tr><th scope="row">4K at full screen on a small computer under Windows
             <span class="cell-note">frames dropped or repeated</span></th>
           <td class="ver">0 of 132,004</td>
-          <td>26 Oct 2026, the Intel mini PC below, a development build: four 4K HEVC test files (HEVC, which the player has
-            not decoded since 13 Nov 2026; this has not been measured again on another codec under Windows), at 50 and
+          <td>26 Oct 2026, the Intel mini PC below, a development build: four 4K HEVC test files (HEVC, which the player has not decoded since 13 Nov 2026), at 50 and
             60 frames a second, 8-bit and 10-bit, ten minutes each at full screen on a monitor set to the file&rsquo;s rate,
-            decoded on the graphics hardware and drawn in place. Before drawing in place, the same files played at
-            about a quarter of their rate there.</td></tr>
+            decoded on the graphics hardware and drawn in place. Before drawing in place, the same files played at about a quarter of their rate there. <strong>On AV1 it is not zero:</strong> on 8 Dec 2026, on the same machine, five minutes each of four 4K AV1 files dropped 2, 1, 7 and 2 frames, and on 27&ndash;28 Dec 2026 eight hours of a 4K 60 AV1 file dropped 145 of about 1.73 million, three bursts of 14 to 29 among them, their cause not known.</td></tr>
         <tr><th scope="row">Hours of play, nothing growing
             <span class="cell-note">the customer build, as installed</span></th>
           <td class="ver">6 of 760,851 dropped<br>0 of 273,725 dropped</td>
           <td>7 Nov 2026, the AMD mini PC below, nobody at the machine, each file looped by the player&rsquo;s own
             A&ndash;B marks, with AMD Software&rsquo;s background service stopped: 3.5 hours of a 4K 59.94 10-bit
             HEVC file decoded on the graphics hardware (a build of before 13 Nov 2026, when HEVC was still decoded there), and 3 hours of an MPEG-2 4:2:2 1080p25 file of ours with sound,
-            decoded in software. Neither repeated a frame. Memory, handles and threads held level from the first
-            quarter of each run to the last.</td></tr>
+            decoded in software. Neither repeated a frame. Memory, handles and threads held level from the first quarter of each run to the last. <strong>On the Intel mini PC under Windows memory did grow,</strong> by about 62&nbsp;MB an hour (found on 18 Dec 2026): that machine&rsquo;s graphics driver, of 2022, kept a little for every buffer the player made and released. Since that day the player makes none per picture, and it held level there for eight hours (27&ndash;28 Dec 2026).</td></tr>
         <tr><th scope="row">Files we damaged ourselves
             <span class="cell-note">bytes overwritten at a chosen frame</span></th>
           <td class="ver">0 crashed or hung<br>46 of 74 reported</td>
@@ -474,7 +472,7 @@
   <div class="sec-head">
     <h2 class="sec-title" id="machines-title">Where it is tested</h2>
     <p>As of 16 Nov 2026, on three machines: two with Intel graphics, and one with AMD graphics since 5 Nov 2026.
-      From 14 to 17 Nov 2026 it was also tested on one NVIDIA graphics card, in an enclosure. On 14 Nov 2026 the card also ran our
+      From 14 to 17 Nov 2026 it was also tested on one NVIDIA graphics card, in an enclosure; since 2 Dec 2026 that card is on a second AMD mini PC under Ubuntu, where the long runs are made. On 14 Nov 2026 the card also ran our
       checks, with no screen, in a desktop computer&rsquo;s PCIe slot under Ubuntu. Until 7 Oct 2026 it was developed
       on a laptop with AMD Radeon Vega graphics under Linux.</p>
   </div>
@@ -500,8 +498,7 @@
     <div class="ki-date">As of 16 Nov 2026</div>
     <ul class="ki-list">
       <li><strong>One NVIDIA card, mostly through an enclosure.</strong> It is tested on Intel graphics under Linux
-        and Windows, and on AMD graphics under Windows; on AMD graphics under Linux its decoding has been measured (16 Nov
-        2026, with no screen), and its picture drawn on the Radeon is not yet shown. On NVIDIA graphics it was tested from 14 to 17 Nov 2026 on one card,
+        and Windows, and on AMD graphics under Windows; and on AMD graphics under Linux: on 8 Dec 2026 seven test files at full screen on a 4K monitor, five minutes each, dropped 0 to 20 frames a file, and on 28 Dec 2026 the release candidate was watched and heard there with nothing wrong found. On NVIDIA graphics it was tested from 14 to 17 Nov 2026 on one card,
         an RTX 4060&nbsp;Ti: in an enclosure on the AMD mini PC under Windows and Linux, and for one evening in a desktop
         PC&rsquo;s slot under Linux, with no screen. Under Linux through the enclosure the card ran only with
         NVIDIA&rsquo;s closed driver and its GSP firmware off, and the desktop (GNOME) had to be told to draw on the card,
@@ -557,20 +554,28 @@
         the RGB the pixel probe shows for a tone-mapped picture can differ from the screen by up to 29 levels. Since its
         changes of 14 Nov 2026 it has been looked at on a screen once, in the same look of 16 Nov 2026. Interlaced video is shown as it is coded, both fields in one frame, not
         deinterlaced.</li>
-      <li><strong>The Windows program is not code-signed.</strong> Windows&rsquo; Smart App Control
-        judges an unsigned program file by file. On our Intel mini PC it refused one of our test programs on
-        25 Oct 2026 and allowed it five minutes later, and it refused our unsigned installer on 27 Oct and on
-        9 Nov 2026, the second time installing the same file seven minutes later.</li>
-      <li><strong>A graphics driver reset, survived once.</strong> On 3 Nov 2026, on the Intel mini PC under
+      <li><strong>A signed Windows program can still draw a warning.</strong> Since 6 Dec 2026 the Windows program and
+        its installer are signed by Bear Media Services LTD, and on 27 Dec 2026 both ran on our Intel mini PC with
+        Windows&rsquo; Smart App Control on and nothing refused. Before they were signed it had refused our installer
+        twice (27 Oct and 9 Nov 2026). A browser or Windows may still warn that a new file is not commonly
+        downloaded.</li>
+      <li><strong>A graphics driver reset.</strong> On 3 Nov 2026, on the Intel mini PC under
         Windows, a driver reset forced with Microsoft&rsquo;s own tool during a 4K HEVC file decoded on the
         graphics hardware: a development build of 30 Oct 2026 drew its picture again, opened the file again where
         it was and played on. The picture was gone for about 4.5 seconds after the loss, and frames were dropped
         in the graphics stall before it. On Linux it has survived only a graphics device destroyed on purpose; a
-        real driver reset there has not been tried. The build we test has not been through a real driver reset;
-        by our reading of its code, if no graphics decoder is there when it opens the file again, the file comes
-        back decoded in software.</li>
+        real driver reset there has not been tried. On 29 Dec 2026 the release candidate went through two resets forced the same way on that mini PC, on its graphics driver of 2022 and on Intel&rsquo;s of June 2026: the picture stopped for about 7.7 and 5.5 seconds, came back and played on to the end with the sound in step. The film ran on meanwhile, so 1.6 and 2.7 seconds of it were never seen.</li>
       <li><strong>Sound on Windows after its audio service restarts.</strong> If Windows&rsquo; audio service
         is restarted while the player runs, the player stays silent until it is started again.</li>
+      <li><strong>A wake from sleep on Windows.</strong> Found on 27 Dec 2026 on the Intel mini PC, in every build
+        until that day: after a wake the sound could stay silent for minutes or come back about a second ahead of its
+        picture, and once in ten the player closed. The build of that evening was put to sleep forty times there and
+        came back in step each time, within 17&nbsp;ms, by the computer&rsquo;s own readings. It has been tried on that
+        one machine.</li>
+      <li><strong>Full screen on a Linux computer with two graphics cards.</strong> With the screen on the built-in
+        graphics&rsquo; socket and the desktop drawing on an NVIDIA card, GNOME refused the player&rsquo;s full-screen
+        picture in 13 of 15 tries on 28 Dec 2026, and the player ended, saying why. In a window, or with the screen on
+        the card&rsquo;s own socket, it played. The cause is open.</li>
       <li><strong>No macOS</strong>, and on Linux the sound against its picture has been measured only through
         X11 on Xwayland, not in a native Wayland window.</li>
       <li><strong>Computer displays only.</strong> The picture goes to the computer&rsquo;s own
